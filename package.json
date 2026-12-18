@@ -1,0 +1,11 @@
+{
+  "name": "comparador-juegos-ar",
+  "version": "1.0.0",
+  "description": "Comparador instantaneo de precios de juegos en Steam, Epic Games y Xbox PC con conversion Impuestito/Steamcito en ARS",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "bot:bundles": "node bot/xboxBundleBot.mjs"
+  }
+}

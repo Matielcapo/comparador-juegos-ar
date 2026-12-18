@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "precioplay-ar.vercel.app"
+        }
+      ],
+      "destination": "https://precioplay.vercel.app/:path*",
+      "permanent": true
+    }
+  ],
+  "functions": {
+    "server.mjs": {
+      "includeFiles": "{public/**,data/xbox-bundles-ar.json}",
+      "maxDuration": 30
+    }
+  }
+}

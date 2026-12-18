@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#161b22" stroke="#3b82f6" stroke-width="3" />
+  <text
+    x="32"
+    y="40"
+    text-anchor="middle"
+    font-family="Inter, Segoe UI, Arial, sans-serif"
+    font-size="22"
+    font-weight="800"
+    fill="#e6edf3"
+    letter-spacing="-0.5"
+  >AR<tspan fill="#3b82f6">$</tspan></text>
+</svg>

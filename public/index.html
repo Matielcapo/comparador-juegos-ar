@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PrecioPlay AR — Comparador Steam, Epic y Xbox PC en Pesos</title>
+    <meta
+      name="description"
+      content="Compará precios de juegos de PC en Steam, Epic Games y Xbox en pesos argentinos con impuestos actualizados (Dólar Tarjeta, Cripto y Dólar ARQ)."
+    />
+    <meta name="theme-color" content="#0e1116" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://precioplay.vercel.app/" />
+
+    <!-- OpenGraph / WhatsApp / Discord -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="PrecioPlay AR" />
+    <meta property="og:title" content="PrecioPlay AR — Comparador Steam, Epic y Xbox en Pesos" />
+    <meta
+      property="og:description"
+      content="Encontrá dónde está más barato cualquier juego de PC en Argentina con impuestos, Dólar Tarjeta, Cripto y Dólar ARQ."
+    />
+    <meta property="og:url" content="https://precioplay.vercel.app/" />
+    <meta property="og:image" content="https://precioplay.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PrecioPlay AR — Comparador Steam, Epic y Xbox en Pesos" />
+    <meta
+      name="twitter:description"
+      content="Compará precios de PC en Steam, Epic Games y Xbox en pesos argentinos al instante."
+    />
+    <meta name="twitter:image" content="https://precioplay.vercel.app/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">AR$</div>
+          <div>
+            <h1 class="brand-title">PrecioPlay <span class="accent">AR</span></h1>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="effective-pill" id="effectiveRatePill" title="Cotización Dólar Oficial venta (sin impuestos)">
+            Dólar Oficial: —
+          </div>
+          <button id="openWishlistBtn" class="btn btn-secondary" type="button">
+            ★ Guardados (<span id="wishlistCount">0</span>)
+          </button>
+          <button id="openCalcBtn" class="btn btn-secondary" type="button">
+            Pesificador Gamer
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <!-- Pesificador Panel -->
+      <section class="panel tax-panel" aria-label="Medio de pago e impuestos">
+        <div class="tax-header">
+          <div class="tax-header-left">
+            <h2 class="section-title">Medio de pago</h2>
+            <div class="info-wrap">
+              <button
+                type="button"
+                class="info-dot"
+                id="presetInfoBtn"
+                aria-label="Información sobre medios de pago e impuestos"
+              >i</button>
+              <div class="info-popover" id="presetDesc" role="tooltip"></div>
+            </div>
+          </div>
+          <button id="toggleCustomizeBtn" class="btn btn-ghost compact-btn" type="button" aria-expanded="false">
+            ⚙ Personalizar
+          </button>
+        </div>
+
+        <div class="tax-controls-row">
+          <div class="preset-group" id="presetGroup" role="radiogroup" aria-label="Medio de pago">
+            <button type="button" class="preset-btn active" data-preset="dolar_tarjeta">
+              <div class="preset-top">
+                <span class="preset-name">Dólar Tarjeta</span>
+                <span class="preset-rate mono" data-preset-rate="dolar_tarjeta">—</span>
+              </div>
+              <span class="preset-meta">Oficial + 21% IVA + IIBB</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="cripto">
+              <div class="preset-top">
+                <span class="preset-name">Dólar Cripto</span>
+                <span class="preset-rate mono" data-preset-rate="cripto">—</span>
+              </div>
+              <span class="preset-meta">Cripto + 21% IVA + IIBB</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="dolar_arq">
+              <div class="preset-top">
+                <span class="preset-name">Dólar ARQ</span>
+                <span class="preset-rate mono" data-preset-rate="dolar_arq">—</span>
+              </div>
+              <span class="preset-meta preset-meta-zero">Sin IVA ni IIBB · 0% imp.</span>
+            </button>
+          </div>
+
+          <div class="province-wrap">
+            <label for="provinceSelect" class="field-label">Provincia (IIBB)</label>
+            <select id="provinceSelect" class="select-input"></select>
+          </div>
+        </div>
+
+        <div id="customizeDrawer" class="customize-drawer hidden">
+          <div class="customize-grid">
+            <div class="field-group">
+              <label for="customUsdInput" class="field-label">Dólar base ($ ARS)</label>
+              <input id="customUsdInput" type="number" step="0.01" min="1" class="text-input mono" />
+            </div>
+            <div class="field-group">
+              <label for="customIvaInput" class="field-label">IVA (%)</label>
+              <input id="customIvaInput" type="number" step="0.1" min="0" max="200" class="text-input mono" />
+            </div>
+            <div class="field-group">
+              <label for="customGananciasInput" class="field-label">Ganancias (%)</label>
+              <input id="customGananciasInput" type="number" step="0.1" min="0" max="200" class="text-input mono" />
+            </div>
+            <div class="field-group">
+              <label for="customIibbInput" class="field-label">IIBB (%)</label>
+              <input id="customIibbInput" type="number" step="0.1" min="0" max="100" class="text-input mono" />
+            </div>
+          </div>
+          <div class="customize-footer">
+            <button id="resetCustomBtn" type="button" class="btn btn-ghost">
+              Restaurar valores automáticos
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search & Filters -->
+      <section class="panel search-panel" aria-label="Buscador de juegos">
+        <form id="searchForm" class="search-form">
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              id="searchInput"
+              type="search"
+              class="search-input"
+              placeholder="Buscá un juego o pegá un link de Steam, Epic o Xbox..."
+              autocomplete="off"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="suggestDropdown"
+            />
+            <kbd class="search-kbd" aria-hidden="true" title="Presioná / para buscar">/</kbd>
+            <div id="suggestDropdown" class="suggest-dropdown hidden" role="listbox"></div>
+          </div>
+          <button id="searchBtn" type="submit" class="btn btn-primary">
+            Comparar precios
+          </button>
+        </form>
+
+        <div class="search-toolbar">
+          <div class="quick-chips" id="quickChips">
+            <span class="chips-label">Populares:</span>
+            <button type="button" class="chip" data-query="Minecraft Dungeons">Minecraft Dungeons</button>
+            <button type="button" class="chip" data-query="Hollow Knight">Hollow Knight</button>
+            <button type="button" class="chip" data-query="Stardew Valley">Stardew Valley</button>
+            <button type="button" class="chip" data-query="Cyberpunk 2077">Cyberpunk 2077</button>
+            <button type="button" class="chip" data-query="Forza Horizon 5">Forza Horizon 5</button>
+            <button type="button" class="chip" data-query="Elden Ring">Elden Ring</button>
+          </div>
+
+          <div class="filter-controls">
+            <label class="checkbox-label compact">
+              <input id="includeDlcToggle" type="checkbox" />
+              <span>Incluir DLCs</span>
+            </label>
+            <select id="sortSelect" class="select-input compact" aria-label="Ordenar resultados">
+              <option value="relevance">Orden: Relevancia</option>
+              <option value="cheapest">Más barato en ARS</option>
+              <option value="savings">Mayor diferencia entre tiendas</option>
+            </select>
+            <button id="copyShareBtn" type="button" class="btn btn-ghost compact-btn" title="Copiar link directo de esta búsqueda">
+              🔗 Copiar link
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Epic Weekly Free Games Bar -->
+      <section id="epicFreeBar" class="epic-free-bar hidden" aria-label="Juegos gratis en Epic Games"></section>
+
+      <!-- Error / Empty / Results -->
+      <div id="statusBox" class="status-box hidden" role="status"></div>
+      <section id="resultsGrid" class="results-grid" aria-live="polite"></section>
+    </main>
+
+    <!-- Pesificador Gamer Modal -->
+    <div id="calcModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="calcModalTitle">
+      <div class="modal-card modal-card-wide">
+        <div class="modal-header">
+          <h3 id="calcModalTitle">Pesificador Gamer — Simulador Rápido</h3>
+          <button type="button" class="icon-btn" data-close-modal="calcModal" aria-label="Cerrar">✕</button>
+        </div>
+        <div class="modal-body">
+          <p class="modal-lead">
+            Ingresá cualquier monto en USD (Steam / Epic) o ARS (Xbox) para comparar cuánto terminás pagando según cada medio de pago en <strong id="calcProvinceLabel">CABA</strong>.
+          </p>
+          <div class="calc-inputs">
+            <div class="field-group">
+              <label for="calcAmountInput" class="field-label">Precio de tienda</label>
+              <input id="calcAmountInput" type="number" step="0.01" min="0" value="14.99" class="text-input mono" />
+            </div>
+            <div class="field-group">
+              <label for="calcCurrencySelect" class="field-label">Moneda</label>
+              <select id="calcCurrencySelect" class="select-input">
+                <option value="USD">USD (Dólares)</option>
+                <option value="ARS">ARS (Pesos en tienda)</option>
+              </select>
+            </div>
+          </div>
+          <div id="calcResults" class="calc-table-wrap"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Guardados / Wishlist Modal -->
+    <div id="wishlistModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="wishlistModalTitle">
+      <div class="modal-card modal-card-wide">
+        <div class="modal-header">
+          <h3 id="wishlistModalTitle">★ Juegos Guardados &amp; Wishlist de Steam</h3>
+          <button type="button" class="icon-btn" data-close-modal="wishlistModal" aria-label="Cerrar">✕</button>
+        </div>
+        <div class="modal-body">
+          <form id="steamImportForm" class="steam-import-form">
+            <div class="steam-import-row">
+              <input
+                id="steamImportInput"
+                type="text"
+                class="text-input"
+                placeholder="Importá tu Wishlist pública de Steam (SteamID64, usuario o link de perfil)..."
+                autocomplete="off"
+              />
+              <button id="steamImportBtn" type="submit" class="btn btn-primary">
+                Importar Steam
+              </button>
+            </div>
+            <div id="steamImportStatus" class="steam-import-status hidden"></div>
+          </form>
+
+          <div class="wishlist-toolbar">
+            <div id="wishlistSummary" class="wishlist-summary">0 juegos guardados</div>
+            <div class="wishlist-toolbar-actions">
+              <button id="refreshWishlistBtn" type="button" class="btn btn-secondary compact-btn">
+                ↻ Actualizar precios
+              </button>
+              <button id="clearWishlistBtn" type="button" class="btn btn-ghost compact-btn">
+                Vaciar
+              </button>
+            </div>
+          </div>
+
+          <div id="wishlistList" class="wishlist-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
