@@ -84,11 +84,22 @@ export function computeXboxSavingsVsSteamPct(steamUsd, xboxArs, baseUsdToArsRate
   return Number(pct.toFixed(1));
 }
 
+export function computeSteamRatingRank(steamReview) {
+  const score = Number(steamReview?.score);
+  const count = Number(steamReview?.count);
+  if (!Number.isFinite(score) || !Number.isFinite(count) || count <= 0 || score < 0) {
+    return -1;
+  }
+  const p = Math.min(Math.max(score / 100, 0), 1);
+  return Number((p - (p - 0.5) * Math.pow(2, -Math.log10(count + 1))).toFixed(6));
+}
+
 export function filterAndSortDescuentazos(
   games,
-  { minDiscountPct = 90, baseUsdToArsRate = 1650 } = {}
+  { minDiscountPct = 80, baseUsdToArsRate = 1650, sortBy = 'discount' } = {}
 ) {
-  const threshold = Number(minDiscountPct) || 90;
+  const parsedMin = Number(minDiscountPct);
+  const threshold = Number.isFinite(parsedMin) && parsedMin > 0 ? parsedMin : 80;
   const rate = Number(baseUsdToArsRate) || 1650;
   const filtered = [];
 
@@ -103,16 +114,28 @@ export function filterAndSortDescuentazos(
 
     filtered.push({
       ...g,
-      xboxSavingsVsSteamPct: pct
+      xboxSavingsVsSteamPct: pct,
+      steamRatingRank: computeSteamRatingRank(g?.steamReview)
     });
   }
 
-  filtered.sort((a, b) => {
-    if (b.xboxSavingsVsSteamPct !== a.xboxSavingsVsSteamPct) {
+  if (sortBy === 'top_rated') {
+    filtered.sort((a, b) => {
+      if (b.steamRatingRank !== a.steamRatingRank) {
+        return b.steamRatingRank - a.steamRatingRank;
+      }
+      const countDiff = (Number(b.steamReview?.count) || 0) - (Number(a.steamReview?.count) || 0);
+      if (countDiff !== 0) return countDiff;
       return b.xboxSavingsVsSteamPct - a.xboxSavingsVsSteamPct;
-    }
-    return a.stores.xbox.price.amount - b.stores.xbox.price.amount;
-  });
+    });
+  } else {
+    filtered.sort((a, b) => {
+      if (b.xboxSavingsVsSteamPct !== a.xboxSavingsVsSteamPct) {
+        return b.xboxSavingsVsSteamPct - a.xboxSavingsVsSteamPct;
+      }
+      return a.stores.xbox.price.amount - b.stores.xbox.price.amount;
+    });
+  }
 
   return filtered;
 }
@@ -254,7 +277,7 @@ async function buildLiveDescuentazosPool(apiKey) {
   };
 }
 
-export async function getDescuentazos({ apiKey, minDiscountPct = 90 } = {}) {
+export async function getDescuentazos({ apiKey, minDiscountPct = 80, sortBy = 'discount' } = {}) {
   const { value, cached } = await descuentazosPoolCache.getOrLoad('pool', async () => {
     const fromRedis = await redisGetJson(REDIS_POOL_KEY);
     if (fromRedis?.pool) return fromRedis;
@@ -265,12 +288,14 @@ export async function getDescuentazos({ apiKey, minDiscountPct = 90 } = {}) {
 
   const games = filterAndSortDescuentazos(value.pool, {
     minDiscountPct,
-    baseUsdToArsRate: value.baseUsdRate
+    baseUsdToArsRate: value.baseUsdRate,
+    sortBy
   });
 
   return {
     count: games.length,
     minDiscountPct,
+    sortBy,
     totalEvaluated: value.pool.length,
     baseUsdRate: value.baseUsdRate,
     updatedAt: value.updatedAt,

@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import {
   DESCUENTAZO_CANDIDATES,
   computeXboxSavingsVsSteamPct,
+  computeSteamRatingRank,
   filterAndSortDescuentazos
 } from '../src/descuentazos.mjs';
 
@@ -82,4 +83,61 @@ test('descuentazos-candidates-ar.json contains only verified single-game Steam A
   }
   assert.equal(bigIds.has('9NH2G951XVDP'), false, 'Narrative Adventure package collision must be excluded');
   assert.equal(bigIds.has('9MW3PSWZMPK1'), false, 'Tactical Force unrelated studio collision must be excluded');
+});
+
+test('filterAndSortDescuentazos defaults to unified 80%+ pool and supports Steam top_rated ordering keeping all games', () => {
+  const games = [
+    {
+      id: 'g-1rev',
+      title: 'Tiny 1-Review Game',
+      steamReview: { score: 100, count: 1 },
+      stores: {
+        steam: { price: { amount: 10, currency: 'USD' } },
+        xbox: { price: { amount: 165, currency: 'ARS' } } // 99% cheaper
+      }
+    },
+    {
+      id: 'g-stardew',
+      title: 'Stardew Valley',
+      steamReview: { score: 98, count: 900000 },
+      stores: {
+        steam: { price: { amount: 10, currency: 'USD' } },
+        xbox: { price: { amount: 2475, currency: 'ARS' } } // 85% cheaper (in coupled 80%+ pool)
+      }
+    },
+    {
+      id: 'g-norev',
+      title: 'Unreviewed Bargain',
+      steamReview: null,
+      stores: {
+        steam: { price: { amount: 10, currency: 'USD' } },
+        xbox: { price: { amount: 1000, currency: 'ARS' } } // 93.9% cheaper
+      }
+    },
+    {
+      id: 'g-low',
+      title: 'Only 50% Cheaper',
+      steamReview: { score: 99, count: 50000 },
+      stores: {
+        steam: { price: { amount: 10, currency: 'USD' } },
+        xbox: { price: { amount: 8250, currency: 'ARS' } } // 50% cheaper -> excluded
+      }
+    }
+  ];
+
+  // Unified default couples 80%+ and 90%+ deals (3 games) sorted by discount %
+  const byDiscount = filterAndSortDescuentazos(games, { baseUsdToArsRate: 1650 });
+  assert.equal(byDiscount.length, 3);
+  assert.equal(byDiscount[0].title, 'Tiny 1-Review Game');
+  assert.equal(byDiscount[1].title, 'Unreviewed Bargain');
+  assert.equal(byDiscount[2].title, 'Stardew Valley');
+
+  // top_rated keeps ALL 3 games, putting high-confidence Stardew Valley #1 and unreviewed last
+  const byRated = filterAndSortDescuentazos(games, { baseUsdToArsRate: 1650, sortBy: 'top_rated' });
+  assert.equal(byRated.length, 3);
+  assert.equal(byRated[0].title, 'Stardew Valley');
+  assert.equal(byRated[1].title, 'Tiny 1-Review Game');
+  assert.equal(byRated[2].title, 'Unreviewed Bargain');
+  assert.ok(computeSteamRatingRank({ score: 98, count: 900000 }) > computeSteamRatingRank({ score: 100, count: 1 }));
+  assert.equal(computeSteamRatingRank(null), -1);
 });

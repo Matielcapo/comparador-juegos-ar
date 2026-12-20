@@ -804,10 +804,11 @@ async function handleDescuentazos(req, res, searchParams) {
   }
 
   const rawMin = Number(searchParams.get('minPct'));
-  const minDiscountPct = Number.isFinite(rawMin) && rawMin > 0 ? Math.min(Math.max(rawMin, 80), 99) : 90;
+  const minDiscountPct = Number.isFinite(rawMin) && rawMin > 0 ? Math.min(Math.max(rawMin, 80), 99) : 80;
+  const sortBy = searchParams.get('sort') === 'top_rated' ? 'top_rated' : 'discount';
 
   try {
-    const data = await getDescuentazos({ apiKey, minDiscountPct });
+    const data = await getDescuentazos({ apiKey, minDiscountPct, sortBy });
     const cacheControl = req.headers['x-itad-key']
       ? 'no-store'
       : 'public, s-maxage=1800, stale-while-revalidate=3600';
