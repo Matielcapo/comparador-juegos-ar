@@ -82,8 +82,6 @@ const els = {
   copyShareBtn: document.getElementById('copyShareBtn'),
   epicFreeBar: document.getElementById('epicFreeBar'),
   descuentazosBanner: document.getElementById('descuentazosBanner'),
-  descuentazosTitle: document.getElementById('descuentazosTitle'),
-  descuentazosDesc: document.getElementById('descuentazosDesc'),
   descuentazosCountBadge: document.getElementById('descuentazosCountBadge'),
   descuentazosFilterInput: document.getElementById('descuentazosFilterInput'),
   closeDescuentazosBtn: document.getElementById('closeDescuentazosBtn'),
@@ -465,12 +463,39 @@ function getFilteredAndSortedComparisons() {
   const settings = getCurrentSettings();
   let list = state.rawGames.map((g) => {
     const comp = compareGameStores(g, settings);
-    const steamArs = comp.stores.steam?.totalArs;
     const xboxArs = comp.stores.xbox?.totalArs;
-    comp.xboxVsSteamPct =
-      Number.isFinite(steamArs) && steamArs > 0 && Number.isFinite(xboxArs) && xboxArs > 0
-        ? ((steamArs - xboxArs) / steamArs) * 100
-        : 0;
+    const steamArs = comp.stores.steam?.totalArs;
+    const epicArs = comp.stores.epic?.totalArs;
+    const pctVs = (refArs) =>
+      Number.isFinite(refArs) && refArs > 0 && Number.isFinite(xboxArs) && xboxArs > 0
+        ? ((refArs - xboxArs) / refArs) * 100
+        : null;
+    const steamPct = pctVs(steamArs);
+    const epicPct = pctVs(epicArs);
+    const MIN = 80 - 0.4;
+    let dealPct = 0;
+    let refKey = null;
+    const steamFree = comp.stores.steam && steamArs === 0;
+    const epicFree = comp.stores.epic && epicArs === 0;
+    if (!steamFree && !epicFree) {
+      if (steamPct !== null && epicPct !== null) {
+        if (Math.min(steamPct, epicPct) >= 60) {
+          if (Math.min(steamPct, epicPct) >= MIN) {
+            refKey = steamArs <= epicArs ? 'steam' : 'epic';
+          } else if (Math.max(steamPct, epicPct) >= MIN) {
+            refKey = steamPct >= epicPct ? 'steam' : 'epic';
+          }
+        }
+      } else if (steamPct !== null) {
+        refKey = 'steam';
+      } else if (epicPct !== null) {
+        refKey = 'epic';
+      }
+      if (refKey) dealPct = refKey === 'steam' ? steamPct : epicPct;
+    }
+    comp.xboxDealPct = dealPct;
+    comp.xboxRefStoreKey = refKey;
+    comp.xboxVsSteamPct = dealPct;
     return comp;
   });
 
@@ -761,16 +786,6 @@ function renderResults() {
       chip.classList.toggle('active', chip.dataset.descTab === state.descuentazosTab);
     });
   }
-  if (els.descuentazosTitle) {
-    els.descuentazosTitle.textContent = isTopRated
-      ? '🏆 Mejor valorados en Steam — Descuentazos Xbox'
-      : '🔥 Descuentazos en Xbox vs Steam';
-  }
-  if (els.descuentazosDesc) {
-    els.descuentazosDesc.innerHTML = isTopRated
-      ? 'Todos los descuentazos de Xbox PC (<strong>80% a 99% menos</strong> que en Steam), ordenados desde los <strong>mejor valorados por reseñas de Steam</strong>.'
-      : 'Juegos disponibles en Steam que en Xbox PC cuestan entre <strong>80% y 99% menos</strong> en pesos argentinos (precios en vivo).';
-  }
   if (els.openDescuentazosBtn) {
     els.openDescuentazosBtn.classList.toggle('active', isDescMode);
   }
@@ -804,9 +819,11 @@ function renderResults() {
         : `<div class="game-cover-fallback">PC</div>`;
 
       let winnerHtml = '';
-      if (comp.xboxVsSteamPct >= 80 && comp.stores.xbox && comp.stores.steam) {
-        const diffVsSteam = comp.stores.steam.totalArs - comp.stores.xbox.totalArs;
-        winnerHtml = `<div class="winner-banner"><span class="descuentazo-pill">🔥 -${Math.round(comp.xboxVsSteamPct)}%</span> En <strong>Xbox</strong> cuesta <strong>${formatARS(comp.stores.xbox.totalArs)}</strong> vs <strong>${formatARS(comp.stores.steam.totalArs)}</strong> en Steam (ahorrás <strong>${formatARS(diffVsSteam)}</strong>)</div>`;
+      if (comp.xboxDealPct >= 80 && comp.stores.xbox && comp.xboxRefStoreKey && comp.stores[comp.xboxRefStoreKey]) {
+        const refComp = comp.stores[comp.xboxRefStoreKey];
+        const refLabel = STORE_META[comp.xboxRefStoreKey].shortLabel;
+        const diffVsRef = refComp.totalArs - comp.stores.xbox.totalArs;
+        winnerHtml = `<div class="winner-banner"><span class="descuentazo-pill">🔥 -${Math.round(comp.xboxDealPct)}%</span> En <strong>Xbox</strong> cuesta <strong>${formatARS(comp.stores.xbox.totalArs)}</strong> vs <strong>${formatARS(refComp.totalArs)}</strong> en ${escapeHtml(refLabel)} (ahorrás <strong>${formatARS(diffVsRef)}</strong>)</div>`;
       } else if (cheapestStoreKey) {
         const winnerName = STORE_META[cheapestStoreKey].shortLabel;
         if (availableCount >= 2 && secondStoreKey && savingsVsSecondArs > 1) {
@@ -1145,7 +1162,7 @@ async function loadDescuentazos({ tab = 'discount', syncUrl = true } = {}) {
     els.descuentazosBanner.classList.remove('hidden');
   }
 
-  const cacheKey = '__descuentazos_full_v4__';
+  const cacheKey = '__descuentazos_full_v5__';
   const cachedSession = getSessionCachedSearch(cacheKey);
   if (cachedSession && Array.isArray(cachedSession.games)) {
     state.rawGames = cachedSession.games;

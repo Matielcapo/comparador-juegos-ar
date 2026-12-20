@@ -14,7 +14,7 @@ import { fetchProductsByBigIds, toXboxDealObject } from './microsoftStore.mjs';
 import { redisGetJson, redisSetJson } from './redisStore.mjs';
 
 const descuentazosPoolCache = new TtlCache({ defaultTtlMs: 30 * 60 * 1000, maxSize: 4 });
-const REDIS_POOL_KEY = 'descuentazos:pool:v3';
+const REDIS_POOL_KEY = 'descuentazos:pool:v4';
 const CANDIDATES_FILE_URL = new URL('../data/descuentazos-candidates-ar.json', import.meta.url);
 
 let cachedCandidateIndex = null;
@@ -94,6 +94,45 @@ export function computeSteamRatingRank(steamReview) {
   return Number((p - (p - 0.5) * Math.pow(2, -Math.log10(count + 1))).toFixed(6));
 }
 
+export function evaluateXboxVsUsdStores(stores, baseUsdToArsRate, minDiscountPct = 80) {
+  const xboxPrice = stores?.xbox?.price;
+  if (!xboxPrice || xboxPrice.currency !== 'ARS' || !(xboxPrice.amount > 0)) return null;
+  if (stores?.steam?.price?.amount === 0 || stores?.epic?.price?.amount === 0) return null;
+
+  const steamP = stores?.steam?.price;
+  const epicP = stores?.epic?.price;
+  const steamPct =
+    steamP?.currency === 'USD' && steamP.amount > 0
+      ? computeXboxSavingsVsSteamPct(steamP.amount, xboxPrice.amount, baseUsdToArsRate)
+      : null;
+  const epicPct =
+    epicP?.currency === 'USD' && epicP.amount > 0
+      ? computeXboxSavingsVsSteamPct(epicP.amount, xboxPrice.amount, baseUsdToArsRate)
+      : null;
+
+  if (steamPct === null && epicPct === null) return null;
+
+  if (steamPct !== null && epicPct !== null) {
+    if (Math.min(steamPct, epicPct) < 60) return null;
+    if (Math.min(steamPct, epicPct) >= minDiscountPct) {
+      return steamP.amount <= epicP.amount
+        ? { pct: steamPct, refStore: 'steam' }
+        : { pct: epicPct, refStore: 'epic' };
+    }
+    if (Math.max(steamPct, epicPct) >= minDiscountPct) {
+      return steamPct >= epicPct
+        ? { pct: steamPct, refStore: 'steam' }
+        : { pct: epicPct, refStore: 'epic' };
+    }
+    return null;
+  }
+
+  if (steamPct !== null) {
+    return steamPct >= minDiscountPct ? { pct: steamPct, refStore: 'steam' } : null;
+  }
+  return epicPct >= minDiscountPct ? { pct: epicPct, refStore: 'epic' } : null;
+}
+
 export function filterAndSortDescuentazos(
   games,
   { minDiscountPct = 80, baseUsdToArsRate = 1650, sortBy = 'discount' } = {}
@@ -104,17 +143,15 @@ export function filterAndSortDescuentazos(
   const filtered = [];
 
   for (const g of games || []) {
-    const steamPrice = g?.stores?.steam?.price;
-    const xboxPrice = g?.stores?.xbox?.price;
-    if (!steamPrice || steamPrice.currency !== 'USD' || !(steamPrice.amount > 0)) continue;
-    if (!xboxPrice || xboxPrice.currency !== 'ARS' || !(xboxPrice.amount > 0)) continue;
-
-    const pct = computeXboxSavingsVsSteamPct(steamPrice.amount, xboxPrice.amount, rate);
-    if (pct < threshold) continue;
+    const evalRes = evaluateXboxVsUsdStores(g?.stores, rate, threshold);
+    if (!evalRes) continue;
+    const pct = evalRes.pct;
 
     filtered.push({
       ...g,
       xboxSavingsVsSteamPct: pct,
+      xboxSavingsPct: pct,
+      xboxRefStore: evalRes.refStore,
       steamRatingRank: computeSteamRatingRank(g?.steamReview)
     });
   }
@@ -147,7 +184,7 @@ async function buildLiveDescuentazosPool(apiKey) {
 
   for (const item of harvested) {
     if (!item?.itadId || !item?.xboxBigId) continue;
-    if (!(Number(item.steamAppId) > 0)) continue;
+    if (!(Number(item.steamAppId) > 0) && item.epicOnly !== true) continue;
     const bid = String(item.xboxBigId).toUpperCase();
     if (seenBigIds.has(bid)) continue;
     seenBigIds.add(bid);
@@ -240,7 +277,11 @@ async function buildLiveDescuentazosPool(apiKey) {
       }
     }
 
-    if (!stores.steam?.price || stores.steam.price.currency !== 'USD' || !(stores.steam.price.amount > 0)) {
+    const hasSteamUsd =
+      stores.steam?.price?.currency === 'USD' && stores.steam.price.amount > 0;
+    const hasEpicUsd =
+      stores.epic?.price?.currency === 'USD' && stores.epic.price.amount > 0;
+    if (!hasSteamUsd && !hasEpicUsd) {
       continue;
     }
 
@@ -262,6 +303,7 @@ async function buildLiveDescuentazosPool(apiKey) {
       type: 'game',
       image,
       steamAppId: cand.steamAppId ?? info?.appid ?? null,
+      epicOnly: cand.epicOnly === true,
       steamReview: cand.steamReview ?? info?.steamReview ?? null,
       historyLow: normalizeHistoryLow(priceData?.historyLow, itadFxRes),
       xboxBundles: [],

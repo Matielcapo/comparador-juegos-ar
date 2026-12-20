@@ -64,6 +64,7 @@ const SEARCH_QUERIES = [
   'Playism', 'Curve', 'tinyBuild', '11 bit', 'Hooded Horse', 'Microids', 'Daedalic',
   'Nacon', 'Chucklefish', 'Fellow Traveller', 'Finji', 'Headup', 'Whitethorn',
   'Plug In Digital', 'Digerati', 'Spike Chunsoft', 'Nis America', 'Bandai', 'Konami',
+  'alan wake', 'remedy', 'sifu', 'tetris', 'subnautica', 'metro',
   // Broad high-yield title tokens
   'edition', 'definitive', 'complete', 'windows', 'remastered', 'trilogy', 'collection',
   'chronicles', 'legends', 'quest', 'tales', 'shadow', 'dark', 'star', 'world', 'dead',
@@ -393,28 +394,46 @@ async function main() {
 
     if (!priceData?.deals?.length) continue;
 
-    // Extract best Steam deal
+    // Extract best Steam and Epic USD deals
     let steamDeal = null;
+    let epicDeal = null;
+    let hasFreeStoreDeal = false;
     for (const rawDeal of priceData.deals) {
       const storeKey = SHOP_ID_TO_KEY[rawDeal?.shop?.id];
-      if (storeKey !== 'steam') continue;
-      const normalized = normalizeDealEntry(rawDeal, 'steam', itadFxRate);
-      if (!normalized?.price || normalized.price.currency !== 'USD' || !(normalized.price.amount > 0)) {
+      if (storeKey !== 'steam' && storeKey !== 'epic') continue;
+      const normalized = normalizeDealEntry(rawDeal, storeKey, itadFxRate);
+      if (!normalized?.price) continue;
+      if (!(normalized.price.amount > 0)) {
+        hasFreeStoreDeal = true;
         continue;
       }
-      if (!steamDeal || normalized.price.amount < steamDeal.price.amount) {
-        steamDeal = normalized;
+      if (normalized.price.currency !== 'USD') continue;
+      if (storeKey === 'steam') {
+        if (!steamDeal || normalized.price.amount < steamDeal.price.amount) steamDeal = normalized;
+      } else if (!epicDeal || normalized.price.amount < epicDeal.price.amount) {
+        epicDeal = normalized;
       }
     }
 
-    if (!steamDeal) continue;
+    if (hasFreeStoreDeal) continue;
+    if (!steamDeal && !epicDeal) continue;
 
     const canonicalTitle = info?.title || seed?.title || msProd.title;
 
-    // Enforce strict single-game + Steam AppID + title + Developer/Publisher matching for ALL candidates
+    // Enforce strict single-game + identity + title + Developer/Publisher matching for ALL candidates
     if (info?.type !== 'game') continue;
-    const steamAppId = Number(info?.appid);
-    if (!Number.isInteger(steamAppId) || steamAppId <= 0) continue;
+    const rawAppId = Number(info?.appid);
+    const steamAppId = Number.isInteger(rawAppId) && rawAppId > 0 ? rawAppId : null;
+    const expectedOrgs = [...(info?.developers || []), ...(info?.publishers || [])];
+
+    if (!steamAppId) {
+      // Epic-backed game without Steam AppID: require verified org metadata on both sides
+      if (!epicDeal) continue;
+      if (!([msProd.developerName, msProd.publisherName].some(Boolean) && expectedOrgs.length > 0)) {
+        continue;
+      }
+    }
+
     if (
       msProd.isAddon ||
       msProd.isCosmeticOrAddon ||
@@ -424,7 +443,6 @@ async function main() {
       continue;
     }
 
-    const expectedOrgs = [...(info?.developers || []), ...(info?.publishers || [])];
     if (!areStoreOrgsCompatible([msProd.developerName, msProd.publisherName], expectedOrgs)) {
       continue;
     }
@@ -435,14 +453,24 @@ async function main() {
     });
     if (!strictMatched) continue;
 
-    const currentPct = computeXboxSavingsVsSteamPct(
-      steamDeal.price.amount,
-      msProd.price.amount,
-      oficialRate
-    );
-    const regularSteamUsd = steamDeal.regular?.amount || steamDeal.price.amount;
     const regularXboxArs = msProd.regular?.amount || msProd.price.amount;
-    const regularPct = computeXboxSavingsVsSteamPct(regularSteamUsd, regularXboxArs, oficialRate);
+    let currentPct = 0;
+    let regularPct = 0;
+    let refUsd = 0;
+    for (const deal of [steamDeal, epicDeal]) {
+      if (!deal) continue;
+      const cur = computeXboxSavingsVsSteamPct(deal.price.amount, msProd.price.amount, oficialRate);
+      const reg = computeXboxSavingsVsSteamPct(
+        deal.regular?.amount || deal.price.amount,
+        regularXboxArs,
+        oficialRate
+      );
+      if (cur > currentPct) {
+        currentPct = cur;
+        refUsd = deal.price.amount;
+      }
+      if (reg > regularPct) regularPct = reg;
+    }
 
     const bestPotentialPct = Math.max(currentPct, regularPct);
     if (!isSeed && bestPotentialPct < 65) continue;
@@ -462,11 +490,12 @@ async function main() {
       slug: info?.slug || '',
       image,
       steamAppId,
+      ...(steamAppId ? {} : { epicOnly: true }),
       steamReview: info?.steamReview || null,
       _xboxUrl: msProd.url,
       _isSeed: isSeed,
       _xboxArs: msProd.price.amount,
-      _steamUsd: steamDeal.price.amount,
+      _steamUsd: refUsd,
       _currentPct: currentPct,
       _regularPct: regularPct
     };
@@ -506,13 +535,14 @@ async function main() {
   const ge80Now = verifiedCandidates.filter((c) => c._currentPct >= 80).length;
 
   const cleanCandidates = verifiedCandidates.map(
-    ({ itadId, xboxBigId, title, slug, image, steamAppId, steamReview }) => ({
+    ({ itadId, xboxBigId, title, slug, image, steamAppId, epicOnly, steamReview }) => ({
       itadId,
       xboxBigId,
       title,
       slug,
       image,
       steamAppId,
+      ...(epicOnly ? { epicOnly: true } : {}),
       steamReview
     })
   );

@@ -6,7 +6,8 @@ import {
   DESCUENTAZO_CANDIDATES,
   computeXboxSavingsVsSteamPct,
   computeSteamRatingRank,
-  filterAndSortDescuentazos
+  filterAndSortDescuentazos,
+  evaluateXboxVsUsdStores
 } from '../src/descuentazos.mjs';
 
 test('computeXboxSavingsVsSteamPct calculates exact percentage discount of Xbox ARS vs Steam USD', () => {
@@ -77,7 +78,10 @@ test('descuentazos-candidates-ar.json contains only verified single-game Steam A
   assert.ok(Array.isArray(raw.candidates) && raw.candidates.length >= 100);
   const bigIds = new Set();
   for (const c of raw.candidates) {
-    assert.ok(Number.isInteger(c.steamAppId) && c.steamAppId > 0, `Missing steamAppId for ${c.title} (${c.xboxBigId})`);
+    assert.ok(
+      (Number.isInteger(c.steamAppId) && c.steamAppId > 0) || c.epicOnly === true,
+      `Missing steamAppId/epicOnly for ${c.title} (${c.xboxBigId})`
+    );
     assert.match(c.xboxBigId, /^[9BC][A-Z0-9]{11}$/);
     bigIds.add(c.xboxBigId);
   }
@@ -140,4 +144,42 @@ test('filterAndSortDescuentazos defaults to unified 80%+ pool and supports Steam
   assert.equal(byRated[2].title, 'Unreviewed Bargain');
   assert.ok(computeSteamRatingRank({ score: 98, count: 900000 }) > computeSteamRatingRank({ score: 100, count: 1 }));
   assert.equal(computeSteamRatingRank(null), -1);
+});
+
+test('Descuentazos supports Epic Games as reference store and avoids false positives', () => {
+  const games = [
+    {
+      id: 'epic-only',
+      title: 'Epic Exclusive',
+      stores: {
+        steam: null,
+        epic: { price: { amount: 14.99, currency: 'USD' } },
+        xbox: { price: { amount: 200, currency: 'ARS' } }
+      }
+    },
+    {
+      id: 'steam-near-xbox',
+      title: 'Steam Close',
+      stores: {
+        steam: { price: { amount: 1.5, currency: 'USD' } },
+        epic: { price: { amount: 30, currency: 'USD' } },
+        xbox: { price: { amount: 2100, currency: 'ARS' } }
+      }
+    },
+    {
+      id: 'free-epic',
+      title: 'Free On Epic',
+      stores: {
+        steam: { price: { amount: 10, currency: 'USD' } },
+        epic: { price: { amount: 0, currency: 'USD' } },
+        xbox: { price: { amount: 100, currency: 'ARS' } }
+      }
+    }
+  ];
+
+  const res = filterAndSortDescuentazos(games, { baseUsdToArsRate: 1650 });
+  assert.equal(res.length, 1);
+  assert.equal(res[0].title, 'Epic Exclusive');
+  assert.equal(res[0].xboxRefStore, 'epic');
+  assert.equal(evaluateXboxVsUsdStores(games[1].stores, 1650, 80), null);
 });
