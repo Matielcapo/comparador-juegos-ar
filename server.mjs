@@ -38,6 +38,7 @@ import {
   redisRateLimitCheck,
   getRedisStats
 } from './src/redisStore.mjs';
+import { getDescuentazos, getDescuentazosCacheStats } from './src/descuentazos.mjs';
 import {
   extractXboxBigId,
   cleanTitleForCrossSearch,
@@ -790,6 +791,50 @@ async function handleEpicFree(req, res) {
   }
 }
 
+async function handleDescuentazos(req, res, searchParams) {
+  const startedAt = Date.now();
+  const apiKey = resolveApiKey(req);
+  if (!apiKey) {
+    return sendJson(
+      req,
+      res,
+      401,
+      { error: 'MISSING_API_KEY', message: 'Falta la API Key de IsThereAnyDeal.' },
+      startedAt
+    );
+  }
+
+  if (req.headers['x-itad-key']) {
+    if (!(await checkSearchRateLimit(req, res, startedAt))) return;
+  }
+
+  const rawMin = Number(searchParams.get('minPct'));
+  const minDiscountPct = Number.isFinite(rawMin) && rawMin > 0 ? Math.min(Math.max(rawMin, 80), 99) : 90;
+
+  try {
+    const data = await getDescuentazos({ apiKey, minDiscountPct });
+    const cacheControl = req.headers['x-itad-key']
+      ? 'no-store'
+      : 'public, s-maxage=1800, stale-while-revalidate=3600';
+    return sendJson(
+      req,
+      res,
+      200,
+      { ...data, durationMs: Date.now() - startedAt },
+      startedAt,
+      cacheControl
+    );
+  } catch (err) {
+    return sendJson(
+      req,
+      res,
+      err.status || 502,
+      { error: err.code || 'DESCUENTAZOS_ERROR', message: err.message },
+      startedAt
+    );
+  }
+}
+
 async function handleWishlistPrices(req, res) {
   const startedAt = Date.now();
   const apiKey = resolveApiKey(req);
@@ -973,6 +1018,7 @@ export async function handleApiRequest(req, res) {
         dolar: getDolarCacheStats(),
         microsoft: getMicrosoftCacheStats(),
         epic: getEpicCacheStats(),
+        descuentazos: getDescuentazosCacheStats(),
         redis: getRedisStats()
       },
       http: getHttpStats()
@@ -999,6 +1045,10 @@ export async function handleApiRequest(req, res) {
 
   if (req.method === 'GET' && pathname === '/api/epic/free') {
     return handleEpicFree(req, res);
+  }
+
+  if (req.method === 'GET' && pathname === '/api/descuentazos') {
+    return handleDescuentazos(req, res, reqUrl.searchParams);
   }
 
   if (req.method === 'GET' && pathname === '/api/itad/shops') {

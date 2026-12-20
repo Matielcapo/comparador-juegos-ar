@@ -56,6 +56,9 @@
           <div class="effective-pill" id="effectiveRatePill" title="Cotización Dólar Oficial venta (sin impuestos)">
             Dólar Oficial: —
           </div>
+          <button id="openDescuentazosBtn" class="btn btn-descuentazos" type="button">
+            🔥 Descuentazos
+          </button>
           <button id="openWishlistBtn" class="btn btn-secondary" type="button">
             ★ Guardados (<span id="wishlistCount">0</span>)
           </button>
@@ -199,6 +202,28 @@
 
       <!-- Epic Weekly Free Games Bar -->
       <section id="epicFreeBar" class="epic-free-bar hidden" aria-label="Juegos gratis en Epic Games"></section>
+
+      <!-- Descuentazos Section Banner -->
+      <section id="descuentazosBanner" class="descuentazos-banner hidden" aria-label="Descuentazos de Xbox vs Steam">
+        <div class="descuentazos-banner-left">
+          <div class="descuentazos-title-row">
+            <h2 class="descuentazos-title">🔥 Descuentazos en Xbox vs Steam</h2>
+            <span id="descuentazosCountBadge" class="descuentazos-count-badge mono">0 juegos</span>
+          </div>
+          <p class="descuentazos-desc">
+            Juegos disponibles en Steam que en Xbox PC cuestan entre <strong>90% y 99% menos</strong> en pesos argentinos (precios en vivo).
+          </p>
+        </div>
+        <div class="descuentazos-banner-actions">
+          <div class="descuentazos-tier-group" role="group" aria-label="Filtro de porcentaje">
+            <button type="button" class="tier-chip active" data-min-pct="90">90%+ más barato</button>
+            <button type="button" class="tier-chip" data-min-pct="80">80%+ más barato</button>
+          </div>
+          <button id="closeDescuentazosBtn" type="button" class="btn btn-secondary compact-btn">
+            ← Volver al buscador
+          </button>
+        </div>
+      </section>
 
       <!-- Error / Empty / Results -->
       <div id="statusBox" class="status-box hidden" role="status"></div>

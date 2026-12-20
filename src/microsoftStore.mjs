@@ -408,27 +408,36 @@ export async function fetchProductsByBigIds(bigIds) {
   }
 
   if (missing.length > 0) {
-    const url = `${DISPLAY_CATALOG_URL}?bigIds=${encodeURIComponent(missing.join(','))}&market=AR&languages=es-ar`;
-    const res = await fetchJsonWithTimeout(url, {}, 10000);
-    if (res.ok && Array.isArray(res.json?.Products)) {
-      const seen = new Set();
-      for (const rawProd of res.json.Products) {
-        const parsed = parseDisplayCatalogProduct(rawProd);
-        const id = rawProd?.ProductId?.toUpperCase();
-        if (id) seen.add(id);
-        if (parsed) {
-          productCache.set(parsed.productId, parsed);
-          resolvedMap.set(parsed.productId, parsed);
-        } else if (id) {
-          productCache.set(id, null);
-        }
-      }
-      for (const id of missing) {
-        if (!seen.has(id)) {
-          productCache.set(id, null);
-        }
-      }
+    const chunks = [];
+    for (let i = 0; i < missing.length; i += 20) {
+      chunks.push(missing.slice(i, i + 20));
     }
+
+    await Promise.all(
+      chunks.map(async (chunk) => {
+        const url = `${DISPLAY_CATALOG_URL}?bigIds=${encodeURIComponent(chunk.join(','))}&market=AR&languages=es-ar`;
+        const res = await fetchJsonWithTimeout(url, {}, 10000);
+        if (res.ok && Array.isArray(res.json?.Products)) {
+          const seen = new Set();
+          for (const rawProd of res.json.Products) {
+            const parsed = parseDisplayCatalogProduct(rawProd);
+            const id = rawProd?.ProductId?.toUpperCase();
+            if (id) seen.add(id);
+            if (parsed) {
+              productCache.set(parsed.productId, parsed);
+              resolvedMap.set(parsed.productId, parsed);
+            } else if (id) {
+              productCache.set(id, null);
+            }
+          }
+          for (const id of chunk) {
+            if (!seen.has(id)) {
+              productCache.set(id, null);
+            }
+          }
+        }
+      })
+    );
   }
 
   return uniqueIds.map((id) => resolvedMap.get(id)).filter(Boolean);

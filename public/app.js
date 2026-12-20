@@ -43,7 +43,8 @@ const state = {
   query: '',
   includeDlc: false,
   sortBy: 'relevance',
-  mode: 'demo', // 'demo' | 'live'
+  mode: 'demo', // 'demo' | 'live' | 'descuentazos'
+  descuentazosMinPct: 90,
   liveMeta: null,
   rawGames: [...DEMO_GAMES],
   epicFree: { current: [], upcoming: [] },
@@ -56,6 +57,7 @@ const state = {
 // DOM references
 const els = {
   effectiveRatePill: document.getElementById('effectiveRatePill'),
+  openDescuentazosBtn: document.getElementById('openDescuentazosBtn'),
   openWishlistBtn: document.getElementById('openWishlistBtn'),
   wishlistCount: document.getElementById('wishlistCount'),
   openCalcBtn: document.getElementById('openCalcBtn'),
@@ -77,6 +79,9 @@ const els = {
   sortSelect: document.getElementById('sortSelect'),
   copyShareBtn: document.getElementById('copyShareBtn'),
   epicFreeBar: document.getElementById('epicFreeBar'),
+  descuentazosBanner: document.getElementById('descuentazosBanner'),
+  descuentazosCountBadge: document.getElementById('descuentazosCountBadge'),
+  closeDescuentazosBtn: document.getElementById('closeDescuentazosBtn'),
   statusBox: document.getElementById('statusBox'),
   resultsGrid: document.getElementById('resultsGrid'),
   calcModal: document.getElementById('calcModal'),
@@ -241,11 +246,23 @@ function syncUrlQuery(query) {
   try {
     const url = new URL(window.location.href);
     const trimmed = (query || '').trim();
+    url.searchParams.delete('view');
     if (trimmed) {
       url.searchParams.set('q', trimmed);
     } else {
       url.searchParams.delete('q');
     }
+    window.history.replaceState({}, '', url.pathname + url.search);
+  } catch {
+    // ignore
+  }
+}
+
+function syncUrlDescuentazos() {
+  try {
+    const url = new URL(window.location.href);
+    url.searchParams.delete('q');
+    url.searchParams.set('view', 'descuentazos');
     window.history.replaceState({}, '', url.pathname + url.search);
   } catch {
     // ignore
@@ -425,7 +442,16 @@ function hideStatus() {
 
 function getFilteredAndSortedComparisons() {
   const settings = getCurrentSettings();
-  let list = state.rawGames.map((g) => compareGameStores(g, settings));
+  let list = state.rawGames.map((g) => {
+    const comp = compareGameStores(g, settings);
+    const steamArs = comp.stores.steam?.totalArs;
+    const xboxArs = comp.stores.xbox?.totalArs;
+    comp.xboxVsSteamPct =
+      Number.isFinite(steamArs) && steamArs > 0 && Number.isFinite(xboxArs) && xboxArs > 0
+        ? ((steamArs - xboxArs) / steamArs) * 100
+        : 0;
+    return comp;
+  });
 
   // In demo mode, filter by search query locally
   if (state.mode === 'demo' && state.query.trim()) {
@@ -439,6 +465,10 @@ function getFilteredAndSortedComparisons() {
       (c.availableCount > 0 || (c.game.xboxBundles?.length || 0) > 0)
   );
 
+  if (state.mode === 'descuentazos') {
+    list = list.filter((c) => c.xboxVsSteamPct >= state.descuentazosMinPct - 0.4);
+  }
+
   if (state.sortBy === 'cheapest') {
     list.sort((a, b) => {
       if (a.cheapestTotalArs === null) return 1;
@@ -447,6 +477,8 @@ function getFilteredAndSortedComparisons() {
     });
   } else if (state.sortBy === 'savings') {
     list.sort((a, b) => b.savingsVsMostExpensiveArs - a.savingsVsMostExpensiveArs);
+  } else if (state.mode === 'descuentazos') {
+    list.sort((a, b) => b.xboxVsSteamPct - a.xboxVsSteamPct);
   }
 
   return list;
@@ -685,11 +717,29 @@ function renderStoreColumn(comp, storeKey) {
 
 function renderResults() {
   renderHeaderStatus();
+  const isDescMode = state.mode === 'descuentazos';
+  if (els.descuentazosBanner) {
+    els.descuentazosBanner.classList.toggle('hidden', !isDescMode);
+    els.descuentazosBanner.querySelectorAll('.tier-chip').forEach((chip) => {
+      chip.classList.toggle('active', Number(chip.dataset.minPct) === state.descuentazosMinPct);
+    });
+  }
+  if (els.openDescuentazosBtn) {
+    els.openDescuentazosBtn.classList.toggle('active', isDescMode);
+  }
+
   const comparisons = getFilteredAndSortedComparisons();
+  if (isDescMode && els.descuentazosCountBadge) {
+    els.descuentazosCountBadge.textContent = `${comparisons.length} juego${comparisons.length === 1 ? '' : 's'}`;
+  }
 
   if (comparisons.length === 0) {
     els.resultsGrid.innerHTML = '';
-    showStatus('No se encontraron juegos con precios disponibles para ese título.');
+    showStatus(
+      isDescMode
+        ? `No hay juegos con ${state.descuentazosMinPct}%+ de diferencia en este momento. Probá el filtro 80%+ más barato.`
+        : 'No se encontraron juegos con precios disponibles para ese título.'
+    );
     return;
   }
 
@@ -704,7 +754,10 @@ function renderResults() {
         : `<div class="game-cover-fallback">PC</div>`;
 
       let winnerHtml = '';
-      if (cheapestStoreKey) {
+      if (comp.xboxVsSteamPct >= 90 && comp.stores.xbox && comp.stores.steam) {
+        const diffVsSteam = comp.stores.steam.totalArs - comp.stores.xbox.totalArs;
+        winnerHtml = `<div class="winner-banner"><span class="descuentazo-pill">🔥 -${Math.round(comp.xboxVsSteamPct)}%</span> En <strong>Xbox</strong> cuesta <strong>${formatARS(comp.stores.xbox.totalArs)}</strong> vs <strong>${formatARS(comp.stores.steam.totalArs)}</strong> en Steam (ahorrás <strong>${formatARS(diffVsSteam)}</strong>)</div>`;
+      } else if (cheapestStoreKey) {
         const winnerName = STORE_META[cheapestStoreKey].shortLabel;
         if (availableCount >= 2 && secondStoreKey && savingsVsSecondArs > 1) {
           const secondName = STORE_META[secondStoreKey].shortLabel;
@@ -1023,6 +1076,49 @@ async function importSteamWishlist(input) {
   } finally {
     els.steamImportBtn.disabled = false;
     els.steamImportBtn.textContent = 'Importar Steam';
+  }
+}
+
+async function loadDescuentazos({ minPct = state.descuentazosMinPct, syncUrl = true } = {}) {
+  state.mode = 'descuentazos';
+  state.descuentazosMinPct = minPct;
+  if (syncUrl) {
+    syncUrlDescuentazos();
+  }
+
+  if (els.descuentazosBanner) {
+    els.descuentazosBanner.classList.remove('hidden');
+  }
+  if (els.openDescuentazosBtn) {
+    els.openDescuentazosBtn.classList.add('active');
+  }
+
+  const cacheKey = '__descuentazos_80__';
+  const cachedSession = getSessionCachedSearch(cacheKey);
+  if (cachedSession && Array.isArray(cachedSession.games)) {
+    state.rawGames = cachedSession.games;
+    renderResults();
+    return;
+  }
+
+  renderSkeletons(3);
+
+  try {
+    const headers = {};
+    if (state.apiKey.trim()) {
+      headers['x-itad-key'] = state.apiKey.trim();
+    }
+    const res = await fetch('/api/descuentazos?minPct=80', { headers });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.message || `Error HTTP ${res.status}`);
+    }
+    setSessionCachedSearch(cacheKey, data);
+    state.rawGames = Array.isArray(data.games) ? data.games : [];
+    renderResults();
+  } catch (err) {
+    els.resultsGrid.innerHTML = '';
+    showStatus(`Error al cargar Descuentazos: ${err.message}`, true);
   }
 }
 
@@ -1423,8 +1519,12 @@ function bindEvents() {
 
   // Copy shareable link
   els.copyShareBtn.addEventListener('click', async () => {
-    const q = els.searchInput.value.trim() || state.query.trim();
-    syncUrlQuery(q);
+    if (state.mode === 'descuentazos') {
+      syncUrlDescuentazos();
+    } else {
+      const q = els.searchInput.value.trim() || state.query.trim();
+      syncUrlQuery(q);
+    }
     try {
       await navigator.clipboard.writeText(window.location.href);
       const prev = els.copyShareBtn.textContent;
@@ -1436,6 +1536,37 @@ function bindEvents() {
       window.prompt('Copiá este link:', window.location.href);
     }
   });
+
+  // Descuentazos section toggle & filters
+  if (els.openDescuentazosBtn) {
+    els.openDescuentazosBtn.addEventListener('click', () => {
+      if (state.mode === 'descuentazos') {
+        const backQuery = els.searchInput.value.trim() || state.query.trim() || 'Cyberpunk 2077';
+        els.searchInput.value = backQuery;
+        runLiveSearch(backQuery);
+      } else {
+        loadDescuentazos({ minPct: 90, syncUrl: true });
+      }
+    });
+  }
+
+  if (els.closeDescuentazosBtn) {
+    els.closeDescuentazosBtn.addEventListener('click', () => {
+      const backQuery = els.searchInput.value.trim() || state.query.trim() || 'Cyberpunk 2077';
+      els.searchInput.value = backQuery;
+      runLiveSearch(backQuery);
+    });
+  }
+
+  if (els.descuentazosBanner) {
+    els.descuentazosBanner.addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-min-pct]');
+      if (!chip) return;
+      const nextMin = Number(chip.dataset.minPct) || 90;
+      state.descuentazosMinPct = nextMin;
+      renderResults();
+    });
+  }
 
   // Modals
   els.openCalcBtn.addEventListener('click', () => {
@@ -1504,8 +1635,13 @@ function bindEvents() {
   });
 
   window.addEventListener('popstate', () => {
-    const urlQ = (new URLSearchParams(window.location.search).get('q') || '').trim();
-    if (urlQ !== state.query) {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('view') === 'descuentazos') {
+      loadDescuentazos({ minPct: 90, syncUrl: false });
+      return;
+    }
+    const urlQ = (params.get('q') || '').trim();
+    if (urlQ !== state.query || state.mode === 'descuentazos') {
       els.searchInput.value = urlQ;
       runLiveSearch(urlQ, { syncUrl: false });
     }
@@ -1524,8 +1660,12 @@ async function init() {
   fetchEpicFreeGames();
   await Promise.all([fetchConfig(), fetchDolares(false)]);
 
-  const urlQuery = (new URLSearchParams(window.location.search).get('q') || '').trim();
-  if (urlQuery) {
+  const params = new URLSearchParams(window.location.search);
+  const urlView = (params.get('view') || '').trim().toLowerCase();
+  const urlQuery = (params.get('q') || '').trim();
+  if (urlView === 'descuentazos' && hasUsableKey()) {
+    await loadDescuentazos({ minPct: 90, syncUrl: false });
+  } else if (urlQuery) {
     els.searchInput.value = urlQuery;
     await runLiveSearch(urlQuery, { syncUrl: false });
   } else if (hasUsableKey()) {

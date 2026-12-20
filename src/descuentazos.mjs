@@ -1,0 +1,215 @@
+import { TtlCache } from './cache.mjs';
+import { getDolares, getLastKnownRates } from './dolarClient.mjs';
+import {
+  SHOP_ID_TO_KEY,
+  getItadUsdToArsRate,
+  lookupItadIdsBySteamAppIds,
+  fetchBatchPrices,
+  fetchGamesInfoBatch,
+  normalizeDealEntry,
+  normalizeHistoryLow
+} from './itadClient.mjs';
+import { fetchProductsByBigIds, toXboxDealObject } from './microsoftStore.mjs';
+import { redisGetJson, redisSetJson } from './redisStore.mjs';
+
+const descuentazosPoolCache = new TtlCache({ defaultTtlMs: 30 * 60 * 1000, maxSize: 4 });
+const REDIS_POOL_KEY = 'descuentazos:pool:v1';
+
+export const DESCUENTAZO_CANDIDATES = [
+  { title: 'Cuphead', steamAppId: 268910, xboxBigId: '9NJRX71M5X9P' },
+  { title: 'Deep Rock Galactic', steamAppId: 548430, xboxBigId: '9NHFVWX1V7QJ' },
+  { title: 'Children of Morta', steamAppId: 330020, xboxBigId: '9P675WH90SB4' },
+  { title: 'Unpacking', steamAppId: 1135690, xboxBigId: '9NH5HN11FG4M' },
+  { title: 'Brotato', steamAppId: 1942280, xboxBigId: '9P9VNSQK1W3K' },
+  { title: 'Moonlighter', steamAppId: 606150, xboxBigId: '9P8XJRLCLH2P' },
+  { title: 'Guacamelee! 2', steamAppId: 534550, xboxBigId: '9NVK1W7L093S' },
+  { title: 'Stardew Valley', steamAppId: 413150, xboxBigId: '9MWR1NC6VQ6L' },
+  { title: 'Katana ZERO', steamAppId: 460950, xboxBigId: '9P6CVNVMK56R' },
+  { title: 'Enter the Gungeon', steamAppId: 311690, xboxBigId: '9NB65S6LFZRT' },
+  { title: 'Broforce', steamAppId: 274190, xboxBigId: '9P03ZQMBMV65' },
+  { title: 'Batman: Arkham Knight', steamAppId: 208650, xboxBigId: 'BSLX1RNXR6H7' },
+  { title: 'Wizard of Legend', steamAppId: 445980, xboxBigId: '9MZH0GG41HL9' },
+  { title: 'GRIS', steamAppId: 683320, xboxBigId: '9NHHP2H0ZP98' },
+  { title: 'Forager', steamAppId: 751780, xboxBigId: '9P5SFDNW6V13' },
+  { title: "Death's Door", steamAppId: 894020, xboxBigId: '9MXKWW4K9LP2' },
+  { title: 'CARRION', steamAppId: 953490, xboxBigId: '9MSMJH3C6TKR' },
+  { title: 'Vampire Survivors', steamAppId: 1794680, xboxBigId: '9PD5BM2Z8C4L' },
+  { title: 'Dead Cells', steamAppId: 588650, xboxBigId: '9NKVX66J0ZSK' },
+  { title: 'Slay the Spire', steamAppId: 646570, xboxBigId: '9MZQR8317S3B' },
+  { title: 'Chained Echoes', steamAppId: 1229240, xboxBigId: '9N1WWRPJ12FK' },
+  { title: 'Hades', steamAppId: 1145360, xboxBigId: '9P8DL6W0JBB8' },
+  { title: 'SOMA', steamAppId: 282140, xboxBigId: 'C23M2TC1ZFPJ' },
+  { title: 'Frostpunk', steamAppId: 323190, xboxBigId: '9NS0KH25D76X' },
+  { title: 'Superliminal', steamAppId: 1049410, xboxBigId: '9NVR4ZQKNBSB' },
+  { title: 'Darkest Dungeon', steamAppId: 262060, xboxBigId: '9N527SN000V9' },
+  { title: 'Ori and the Blind Forest: Definitive Edition', steamAppId: 387290, xboxBigId: '9NBLGGH1Z6FB' },
+  { title: 'SIGNALIS', steamAppId: 1262350, xboxBigId: '9PLF2RS7JRZL' },
+  { title: 'Neon Abyss', steamAppId: 788100, xboxBigId: '9PLWSGHFQ4PS' },
+  { title: 'Hollow Knight', steamAppId: 367520, xboxBigId: '9MW9469V91LM' },
+  { title: 'Blair Witch', steamAppId: 1092660, xboxBigId: '9NG7LG421V0Q' },
+  { title: 'Injustice 2', steamAppId: 627270, xboxBigId: '9PHT4W7WBBDQ' },
+  { title: 'Inscryption', steamAppId: 1092790, xboxBigId: '9P8NSTDMZ11P' },
+  { title: 'My Time at Portia', steamAppId: 666140, xboxBigId: '9NBLSN1JP7TH' },
+  { title: 'TUNIC', steamAppId: 553420, xboxBigId: '9NLRT31Z4RWM' }
+];
+
+export function computeXboxSavingsVsSteamPct(steamUsd, xboxArs, baseUsdToArsRate) {
+  const s = Number(steamUsd);
+  const x = Number(xboxArs);
+  const rate = Number(baseUsdToArsRate);
+  if (!Number.isFinite(s) || !Number.isFinite(x) || !Number.isFinite(rate) || s <= 0 || x <= 0 || rate <= 0) {
+    return 0;
+  }
+  const steamBaseArs = s * rate;
+  const pct = ((steamBaseArs - x) / steamBaseArs) * 100;
+  return Number(pct.toFixed(1));
+}
+
+export function filterAndSortDescuentazos(
+  games,
+  { minDiscountPct = 90, baseUsdToArsRate = 1650 } = {}
+) {
+  const threshold = Number(minDiscountPct) || 90;
+  const rate = Number(baseUsdToArsRate) || 1650;
+  const filtered = [];
+
+  for (const g of games || []) {
+    const steamPrice = g?.stores?.steam?.price;
+    const xboxPrice = g?.stores?.xbox?.price;
+    if (!steamPrice || steamPrice.currency !== 'USD' || !(steamPrice.amount > 0)) continue;
+    if (!xboxPrice || xboxPrice.currency !== 'ARS' || !(xboxPrice.amount > 0)) continue;
+
+    const pct = computeXboxSavingsVsSteamPct(steamPrice.amount, xboxPrice.amount, rate);
+    if (pct < threshold) continue;
+
+    filtered.push({
+      ...g,
+      xboxSavingsVsSteamPct: pct
+    });
+  }
+
+  filtered.sort((a, b) => {
+    if (b.xboxSavingsVsSteamPct !== a.xboxSavingsVsSteamPct) {
+      return b.xboxSavingsVsSteamPct - a.xboxSavingsVsSteamPct;
+    }
+    return a.stores.xbox.price.amount - b.stores.xbox.price.amount;
+  });
+
+  return filtered;
+}
+
+async function buildLiveDescuentazosPool(apiKey) {
+  const bigIds = DESCUENTAZO_CANDIDATES.map((c) => c.xboxBigId);
+  const appIds = DESCUENTAZO_CANDIDATES.map((c) => c.steamAppId);
+
+  const [msProducts, itadLookupMap, itadFxRes, dolaresRes] = await Promise.all([
+    fetchProductsByBigIds(bigIds),
+    lookupItadIdsBySteamAppIds(apiKey, appIds),
+    getItadUsdToArsRate(apiKey, getLastKnownRates()).catch(() => 1621),
+    getDolares().catch(() => ({ rates: getLastKnownRates() }))
+  ]);
+
+  const msByBigId = new Map(msProducts.map((p) => [p.productId.toUpperCase(), p]));
+  const itadIds = [];
+  const candidateByItadId = new Map();
+
+  for (const cand of DESCUENTAZO_CANDIDATES) {
+    const itadId = itadLookupMap[`app/${cand.steamAppId}`];
+    if (!itadId) continue;
+    itadIds.push(itadId);
+    candidateByItadId.set(itadId, cand);
+  }
+
+  const [pricesList, infoMap] = await Promise.all([
+    itadIds.length > 0 ? fetchBatchPrices(apiKey, itadIds) : Promise.resolve([]),
+    itadIds.length > 0 ? fetchGamesInfoBatch(apiKey, itadIds, 8) : Promise.resolve(new Map())
+  ]);
+
+  const priceMap = new Map();
+  for (const entry of pricesList) {
+    if (entry?.id) priceMap.set(entry.id, entry);
+  }
+
+  const pool = [];
+  for (const itadId of itadIds) {
+    const cand = candidateByItadId.get(itadId);
+    const msProd = msByBigId.get(cand.xboxBigId.toUpperCase());
+    if (!msProd || msProd.price?.currency !== 'ARS' || !(msProd.price.amount > 0)) continue;
+
+    const priceData = priceMap.get(itadId);
+    const info = infoMap.get(itadId);
+    const stores = { steam: null, epic: null, xbox: toXboxDealObject(msProd) };
+
+    for (const rawDeal of priceData?.deals || []) {
+      const storeKey = SHOP_ID_TO_KEY[rawDeal?.shop?.id];
+      if (!storeKey || storeKey === 'xbox') continue;
+      const normalized = normalizeDealEntry(rawDeal, storeKey, itadFxRes);
+      if (!normalized?.price) continue;
+      const existing = stores[storeKey];
+      if (!existing || normalized.price.amount < existing.price.amount) {
+        stores[storeKey] = normalized;
+      }
+    }
+
+    if (!stores.steam?.price || stores.steam.price.currency !== 'USD' || !(stores.steam.price.amount > 0)) {
+      continue;
+    }
+
+    const image =
+      info?.assets?.banner400 ||
+      info?.assets?.banner300 ||
+      info?.assets?.boxart ||
+      info?.assets?.banner145 ||
+      msProd.image ||
+      null;
+
+    pool.push({
+      id: itadId,
+      slug: info?.slug || '',
+      title: info?.title || cand.title,
+      type: 'game',
+      image,
+      steamAppId: info?.appid || cand.steamAppId,
+      steamReview: info?.steamReview || null,
+      historyLow: normalizeHistoryLow(priceData?.historyLow, itadFxRes),
+      xboxBundles: [],
+      stores
+    });
+  }
+
+  const oficialRate = Number(dolaresRes?.rates?.oficial) || 1650;
+  return {
+    baseUsdRate: oficialRate,
+    updatedAt: new Date().toISOString(),
+    pool
+  };
+}
+
+export async function getDescuentazos({ apiKey, minDiscountPct = 90 } = {}) {
+  const { value, cached } = await descuentazosPoolCache.getOrLoad('pool', async () => {
+    const fromRedis = await redisGetJson(REDIS_POOL_KEY);
+    if (fromRedis?.pool) return fromRedis;
+    const fresh = await buildLiveDescuentazosPool(apiKey);
+    redisSetJson(REDIS_POOL_KEY, fresh, 1800).catch(() => {});
+    return fresh;
+  });
+
+  const games = filterAndSortDescuentazos(value.pool, {
+    minDiscountPct,
+    baseUsdToArsRate: value.baseUsdRate
+  });
+
+  return {
+    count: games.length,
+    minDiscountPct,
+    totalEvaluated: value.pool.length,
+    baseUsdRate: value.baseUsdRate,
+    updatedAt: value.updatedAt,
+    cached,
+    games
+  };
+}
+
+export function getDescuentazosCacheStats() {
+  return descuentazosPoolCache.stats();
+}
