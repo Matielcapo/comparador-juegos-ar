@@ -60,7 +60,6 @@ const state = {
 const els = {
   effectiveRatePill: document.getElementById('effectiveRatePill'),
   openDescuentazosBtn: document.getElementById('openDescuentazosBtn'),
-  openTopRatedBtn: document.getElementById('openTopRatedBtn'),
   openWishlistBtn: document.getElementById('openWishlistBtn'),
   wishlistCount: document.getElementById('wishlistCount'),
   openCalcBtn: document.getElementById('openCalcBtn'),
@@ -253,6 +252,7 @@ function syncUrlQuery(query) {
     const url = new URL(window.location.href);
     const trimmed = (query || '').trim();
     url.searchParams.delete('view');
+    url.searchParams.delete('orden');
     if (trimmed) {
       url.searchParams.set('q', trimmed);
     } else {
@@ -268,7 +268,12 @@ function syncUrlDescuentazos(tab = state.descuentazosTab) {
   try {
     const url = new URL(window.location.href);
     url.searchParams.delete('q');
-    url.searchParams.set('view', tab === 'top_rated' ? 'mejor-valorados' : 'descuentazos');
+    url.searchParams.set('view', 'descuentazos');
+    if (tab === 'top_rated') {
+      url.searchParams.set('orden', 'valorados');
+    } else {
+      url.searchParams.delete('orden');
+    }
     window.history.replaceState({}, '', url.pathname + url.search);
   } catch {
     // ignore
@@ -767,10 +772,7 @@ function renderResults() {
       : 'Juegos disponibles en Steam que en Xbox PC cuestan entre <strong>80% y 99% menos</strong> en pesos argentinos (precios en vivo).';
   }
   if (els.openDescuentazosBtn) {
-    els.openDescuentazosBtn.classList.toggle('active', isDescMode && state.descuentazosTab === 'discount');
-  }
-  if (els.openTopRatedBtn) {
-    els.openTopRatedBtn.classList.toggle('active', isTopRated);
+    els.openDescuentazosBtn.classList.toggle('active', isDescMode);
   }
 
   const comparisons = getFilteredAndSortedComparisons();
@@ -1591,27 +1593,15 @@ function bindEvents() {
     }
   });
 
-  // Descuentazos & Mejor valorados section toggle & tabs
+  // Descuentazos section toggle & internal tabs
   if (els.openDescuentazosBtn) {
     els.openDescuentazosBtn.addEventListener('click', () => {
-      if (state.mode === 'descuentazos' && state.descuentazosTab === 'discount') {
+      if (state.mode === 'descuentazos') {
         const backQuery = els.searchInput.value.trim() || state.query.trim() || 'Cyberpunk 2077';
         els.searchInput.value = backQuery;
         runLiveSearch(backQuery);
       } else {
         loadDescuentazos({ tab: 'discount', syncUrl: true });
-      }
-    });
-  }
-
-  if (els.openTopRatedBtn) {
-    els.openTopRatedBtn.addEventListener('click', () => {
-      if (state.mode === 'descuentazos' && state.descuentazosTab === 'top_rated') {
-        const backQuery = els.searchInput.value.trim() || state.query.trim() || 'Cyberpunk 2077';
-        els.searchInput.value = backQuery;
-        runLiveSearch(backQuery);
-      } else {
-        loadDescuentazos({ tab: 'top_rated', syncUrl: true });
       }
     });
   }
@@ -1713,9 +1703,10 @@ function bindEvents() {
   window.addEventListener('popstate', () => {
     const params = new URLSearchParams(window.location.search);
     const view = (params.get('view') || '').trim().toLowerCase();
+    const orden = (params.get('orden') || '').trim().toLowerCase();
     if (view === 'descuentazos' || view === 'mejor-valorados') {
       loadDescuentazos({
-        tab: view === 'mejor-valorados' ? 'top_rated' : 'discount',
+        tab: view === 'mejor-valorados' || orden === 'valorados' ? 'top_rated' : 'discount',
         syncUrl: false
       });
       return;
@@ -1742,10 +1733,11 @@ async function init() {
 
   const params = new URLSearchParams(window.location.search);
   const urlView = (params.get('view') || '').trim().toLowerCase();
+  const urlOrden = (params.get('orden') || '').trim().toLowerCase();
   const urlQuery = (params.get('q') || '').trim();
   if ((urlView === 'descuentazos' || urlView === 'mejor-valorados') && hasUsableKey()) {
     await loadDescuentazos({
-      tab: urlView === 'mejor-valorados' ? 'top_rated' : 'discount',
+      tab: urlView === 'mejor-valorados' || urlOrden === 'valorados' ? 'top_rated' : 'discount',
       syncUrl: false
     });
   } else if (urlQuery) {
