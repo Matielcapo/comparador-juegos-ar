@@ -1,0 +1,3116 @@
+{
+  "generatedAt": "2026-12-20T03:23:17.892Z",
+  "baseUsdRate": 1649.18,
+  "totalScannedBigIds": 4373,
+  "totalPcCatalogAr": 3761,
+  "totalCandidates": 216,
+  "stats": {
+    "ge90Now": 155,
+    "ge80Now": 182,
+    "brokenUrlsFiltered": 172
+  },
+  "candidates": [
+    {
+      "itadId": "018d937f-6309-70fd-8ea1-0e5e11e9be0e",
+      "xboxBigId": "9NMLXF7PRTPH",
+      "title": "Wavecade",
+      "slug": "wavecade",
+      "image": "https://assets.isthereanydeal.com/018d937f-6309-70fd-8ea1-0e5e11e9be0e/banner400.jpg?t=1788253213",
+      "steamAppId": 1848580,
+      "steamReview": {
+        "score": 92,
+        "count": 27,
+        "label": "Positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1848580/"
+      }
+    },
+    {
+      "itadId": "018d937f-5ce8-724d-b948-47a3b6f99224",
+      "xboxBigId": "9NH2G951XVDP",
+      "title": "Narrative Adventure",
+      "slug": "narrative-adventure",
+      "image": "https://assets.isthereanydeal.com/018d937f-5ce8-724d-b948-47a3b6f99224/banner400.jpg?t=1787594132",
+      "steamAppId": null,
+      "steamReview": null
+    },
+    {
+      "itadId": "018d937f-4382-707a-85b5-cdf19eb4a9b5",
+      "xboxBigId": "9P0JN16D8QJ8",
+      "title": "STORY OF SEASONS: Friends of Mineral Town",
+      "slug": "story-of-seasons-friends-of-mineral-town",
+      "image": "https://assets.isthereanydeal.com/018d937f-4382-707a-85b5-cdf19eb4a9b5/banner400.jpg?t=1788395720",
+      "steamAppId": 978780,
+      "steamReview": {
+        "score": 93,
+        "count": 5331,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/978780/"
+      }
+    },
+    {
+      "itadId": "018d937f-69d4-7134-88e7-d4c8f4f883ce",
+      "xboxBigId": "9NVGGR800D81",
+      "title": "GRAPPIN",
+      "slug": "grappin",
+      "image": "https://assets.isthereanydeal.com/018d937f-69d4-7134-88e7-d4c8f4f883ce/banner400.jpg?t=1787877934",
+      "steamAppId": 1708320,
+      "steamReview": {
+        "score": 73,
+        "count": 30,
+        "label": "Mayormente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1708320/"
+      }
+    },
+    {
+      "itadId": "018d937f-2039-73b9-959d-8fab1de90a43",
+      "xboxBigId": "9PD5FX0GDQV3",
+      "title": "Turn-Based Champion",
+      "slug": "turn-based-champion",
+      "image": "https://assets.isthereanydeal.com/018d937f-2039-73b9-959d-8fab1de90a43/banner400.jpg?t=1731999335",
+      "steamAppId": 847230,
+      "steamReview": {
+        "score": 66,
+        "count": 6,
+        "label": "Variadas",
+        "tone": "mixed",
+        "url": "https://store.steampowered.com/app/847230/"
+      }
+    },
+    {
+      "itadId": "018d937f-34a4-71ea-b80b-99f6f949dd48",
+      "xboxBigId": "9NSPDV52NTLW",
+      "title": "Clan N",
+      "slug": "clan-n",
+      "image": "https://assets.isthereanydeal.com/018d937f-34a4-71ea-b80b-99f6f949dd48/banner400.jpg?t=1790946923",
+      "steamAppId": 982670,
+      "steamReview": {
+        "score": 76,
+        "count": 26,
+        "label": "Mayormente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/982670/"
+      }
+    },
+    {
+      "itadId": "018d937f-3c34-7074-a6c1-2c142b303736",
+      "xboxBigId": "9NW4Z3HPJVKW",
+      "title": "Skul: The Hero Slayer",
+      "slug": "skul-the-hero-slayer",
+      "image": "https://assets.isthereanydeal.com/018d937f-3c34-7074-a6c1-2c142b303736/banner400.jpg?t=1786560338",
+      "steamAppId": 1147560,
+      "steamReview": {
+        "score": 93,
+        "count": 51093,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1147560/"
+      }
+    },
+    {
+      "itadId": "018d937e-ffba-7200-8bc4-99eccd424fa1",
+      "xboxBigId": "9NJRX71M5X9P",
+      "title": "Cuphead",
+      "slug": "cuphead",
+      "image": "https://assets.isthereanydeal.com/018d937e-ffba-7200-8bc4-99eccd424fa1/banner400.jpg?t=1790914943",
+      "steamAppId": 268910,
+      "steamReview": {
+        "score": 96,
+        "count": 202923,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/268910/"
+      }
+    },
+    {
+      "itadId": "018d937f-1595-72b9-87b8-de22984d0b30",
+      "xboxBigId": "9N234330NRND",
+      "title": "Common'hood",
+      "slug": "common-hood",
+      "image": "https://assets.isthereanydeal.com/018d937f-1595-72b9-87b8-de22984d0b30/banner400.jpg?t=1763067737",
+      "steamAppId": 962090,
+      "steamReview": {
+        "score": 50,
+        "count": 318,
+        "label": "Variadas",
+        "tone": "mixed",
+        "url": "https://store.steampowered.com/app/962090/"
+      }
+    },
+    {
+      "itadId": "018d937f-4263-733b-b061-5d1941c1da8f",
+      "xboxBigId": "9PJGM0T0827V",
+      "title": "DIRT 5",
+      "slug": "dirt-5",
+      "image": "https://assets.isthereanydeal.com/018d937f-4263-733b-b061-5d1941c1da8f/banner400.jpg?t=1790927718",
+      "steamAppId": 1038250,
+      "steamReview": {
+        "score": 59,
+        "count": 3584,
+        "label": "Variadas",
+        "tone": "mixed",
+        "url": "https://store.steampowered.com/app/1038250/"
+      }
+    },
+    {
+      "itadId": "01918599-95d3-71ab-811e-3ec7eb034492",
+      "xboxBigId": "9NC4DKG1XKDS",
+      "title": "Trailmakers: Ultimate Edition",
+      "slug": "trailmakers-ultimate-edition",
+      "image": "https://assets.isthereanydeal.com/01918599-95d3-71ab-811e-3ec7eb034492/banner400.jpg?t=1786210514",
+      "steamAppId": null,
+      "steamReview": null
+    },
+    {
+      "itadId": "018d937f-3e52-70a0-ae29-1e84203992b3",
+      "xboxBigId": "9N53348B481H",
+      "title": "Escape Enthusiast",
+      "slug": "escape-enthusiast",
+      "image": "https://store-images.s-microsoft.com/image/apps.40676.13975855634712362.012b9918-6f30-4cb0-9c79-8cd5c6f0e112.da171caa-5547-453e-9e78-045a6bbba92b",
+      "steamAppId": null,
+      "steamReview": null
+    },
+    {
+      "itadId": "018d937f-611f-73cb-a170-94d90e5f64ff",
+      "xboxBigId": "9NKPWL30DD4L",
+      "title": "Training Shooter FPS",
+      "slug": "training-shooter-fps",
+      "image": "https://assets.isthereanydeal.com/018d937f-611f-73cb-a170-94d90e5f64ff/banner400.jpg?t=1787593527",
+      "steamAppId": 2260960,
+      "steamReview": {
+        "score": 50,
+        "count": 2,
+        "label": "Variadas",
+        "tone": "mixed",
+        "url": "https://store.steampowered.com/app/2260960/"
+      }
+    },
+    {
+      "itadId": "018d937f-4297-7155-8374-a504341aa6b8",
+      "xboxBigId": "9PGNGGWBX1NR",
+      "title": "Drake Hollow",
+      "slug": "drake-hollow",
+      "image": "https://assets.isthereanydeal.com/018d937f-4297-7155-8374-a504341aa6b8/banner400.jpg?t=1786385722",
+      "steamAppId": 739650,
+      "steamReview": {
+        "score": 77,
+        "count": 1163,
+        "label": "Mayormente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/739650/"
+      }
+    },
+    {
+      "itadId": "018d937e-f560-707f-8521-7b22c788935d",
+      "xboxBigId": "9N2F22FSLR8B",
+      "title": "Little Kite",
+      "slug": "little-kite",
+      "image": "https://assets.isthereanydeal.com/018d937e-f560-707f-8521-7b22c788935d/banner400.jpg?t=1789155310",
+      "steamAppId": 610120,
+      "steamReview": {
+        "score": 80,
+        "count": 105,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/610120/"
+      }
+    },
+    {
+      "itadId": "018d937f-1b16-7108-a017-0828dd9466a1",
+      "xboxBigId": "9NBLGGH43JM8",
+      "title": "Retro Racers",
+      "slug": "retro-racers",
+      "image": "https://assets.isthereanydeal.com/018d937f-1b16-7108-a017-0828dd9466a1/banner400.jpg?t=1797551431",
+      "steamAppId": 2182920,
+      "steamReview": null
+    },
+    {
+      "itadId": "018d937f-26e4-7212-aa8c-ae5447c9a291",
+      "xboxBigId": "9NBLGGH43J4H",
+      "title": "Retro Racers 2",
+      "slug": "retro-racers-2",
+      "image": "https://assets.isthereanydeal.com/018d937f-26e4-7212-aa8c-ae5447c9a291/banner400.jpg?t=1797541858",
+      "steamAppId": 887870,
+      "steamReview": {
+        "score": 50,
+        "count": 2,
+        "label": "Variadas",
+        "tone": "mixed",
+        "url": "https://store.steampowered.com/app/887870/"
+      }
+    },
+    {
+      "itadId": "018d937e-f49a-7117-93e6-bc4f4afd65c4",
+      "xboxBigId": "9P5B81KVDGP1",
+      "title": "Maneater",
+      "slug": "maneater",
+      "image": "https://assets.isthereanydeal.com/018d937e-f49a-7117-93e6-bc4f4afd65c4/banner400.jpg?t=1789701312",
+      "steamAppId": 629820,
+      "steamReview": {
+        "score": 87,
+        "count": 22711,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/629820/"
+      }
+    },
+    {
+      "itadId": "018d937e-fdb1-704e-8962-3e822f2f223e",
+      "xboxBigId": "9NHFVWX1V7QJ",
+      "title": "Deep Rock Galactic",
+      "slug": "deep-rock-galactic",
+      "image": "https://assets.isthereanydeal.com/018d937e-fdb1-704e-8962-3e822f2f223e/banner400.jpg?t=1797515429",
+      "steamAppId": 548430,
+      "steamReview": {
+        "score": 97,
+        "count": 308067,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/548430/"
+      }
+    },
+    {
+      "itadId": "018d937f-57bc-73a5-be2c-9a57454b12f4",
+      "xboxBigId": "9MV537XVLVXR",
+      "title": "Death's Gambit: Afterlife",
+      "slug": "deaths-gambit-afterlife",
+      "image": "https://assets.isthereanydeal.com/018d937f-57bc-73a5-be2c-9a57454b12f4/banner400.jpg?t=1786909225",
+      "steamAppId": 356650,
+      "steamReview": {
+        "score": 81,
+        "count": 4285,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/356650/"
+      }
+    },
+    {
+      "itadId": "018d937f-2769-729b-acce-37166e1f805f",
+      "xboxBigId": "9P75C19SZFNZ",
+      "title": "FEZ",
+      "slug": "fez",
+      "image": "https://assets.isthereanydeal.com/018d937f-2769-729b-acce-37166e1f805f/banner400.jpg?t=1787509211",
+      "steamAppId": 224760,
+      "steamReview": {
+        "score": 93,
+        "count": 11789,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/224760/"
+      }
+    },
+    {
+      "itadId": "018d937e-f05f-73fd-b695-5203e0333f05",
+      "xboxBigId": "9PBV5F2DBNC6",
+      "title": "Harold Halibut",
+      "slug": "harold-halibut",
+      "image": "https://assets.isthereanydeal.com/018d937e-f05f-73fd-b695-5203e0333f05/banner400.jpg?t=1788116425",
+      "steamAppId": 924750,
+      "steamReview": {
+        "score": 81,
+        "count": 1254,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/924750/"
+      }
+    },
+    {
+      "itadId": "018d937f-4aaa-7177-ade7-5675464b5d81",
+      "xboxBigId": "9P5P55S7HB9S",
+      "title": "Venba",
+      "slug": "venba",
+      "image": "https://assets.isthereanydeal.com/018d937f-4aaa-7177-ade7-5675464b5d81/banner400.jpg?t=1786729845",
+      "steamAppId": 1491670,
+      "steamReview": {
+        "score": 93,
+        "count": 2570,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1491670/"
+      }
+    },
+    {
+      "itadId": "018d937f-009d-73dc-806d-afe43fed2d20",
+      "xboxBigId": "9NVK1W7L093S",
+      "title": "Guacamelee! 2",
+      "slug": "guacamelee-2",
+      "image": "https://assets.isthereanydeal.com/018d937f-009d-73dc-806d-afe43fed2d20/banner400.jpg?t=1786987230",
+      "steamAppId": 534550,
+      "steamReview": {
+        "score": 91,
+        "count": 2742,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/534550/"
+      }
+    },
+    {
+      "itadId": "018ffebf-8f15-739d-a210-f15e702527ad",
+      "xboxBigId": "9PF9FQGH89WM",
+      "title": "I Am Your Beast",
+      "slug": "i-am-your-beast",
+      "image": "https://assets.isthereanydeal.com/018ffebf-8f15-739d-a210-f15e702527ad/banner400.jpg?t=1792502420",
+      "steamAppId": 1876590,
+      "steamReview": {
+        "score": 97,
+        "count": 5474,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1876590/"
+      }
+    },
+    {
+      "itadId": "018d937e-f7e5-7091-9aa7-1d9d0f297b61",
+      "xboxBigId": "9NX9LJ5JSWH8",
+      "title": "Cyber Shadow",
+      "slug": "cyber-shadow",
+      "image": "https://assets.isthereanydeal.com/018d937e-f7e5-7091-9aa7-1d9d0f297b61/banner400.jpg?t=1786383644",
+      "steamAppId": 861250,
+      "steamReview": {
+        "score": 83,
+        "count": 1311,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/861250/"
+      }
+    },
+    {
+      "itadId": "018d937f-6ce5-70aa-9771-fe1495738d11",
+      "xboxBigId": "9NR0BF9693HC",
+      "title": "XEL - Complete Edition",
+      "slug": "xel-complete-edition",
+      "image": "https://assets.isthereanydeal.com/018d937f-6ce5-70aa-9771-fe1495738d11/banner400.jpg?t=1787451625",
+      "steamAppId": null,
+      "steamReview": null
+    },
+    {
+      "itadId": "018d937f-32ad-726b-b62a-3d4a7df71044",
+      "xboxBigId": "9NG07QJNK38J",
+      "title": "Among Us",
+      "slug": "among-us",
+      "image": "https://assets.isthereanydeal.com/018d937f-32ad-726b-b62a-3d4a7df71044/banner400.jpg?t=1793828427",
+      "steamAppId": 945360,
+      "steamReview": {
+        "score": 92,
+        "count": 666581,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/945360/"
+      }
+    },
+    {
+      "itadId": "018d937f-72f6-71e6-b8a7-e8b1fa6b2abb",
+      "xboxBigId": "9NZFHL354C12",
+      "title": "Halloween Pinball",
+      "slug": "halloween-pinball",
+      "image": "https://assets.isthereanydeal.com/018d937f-72f6-71e6-b8a7-e8b1fa6b2abb/banner400.jpg?t=1786499110",
+      "steamAppId": 2395900,
+      "steamReview": {
+        "score": 80,
+        "count": 5,
+        "label": "Positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/2395900/"
+      }
+    },
+    {
+      "itadId": "018d937f-714e-723c-9e42-947dcdeca61f",
+      "xboxBigId": "9NX284JVG8N7",
+      "title": "Mummy Pinball",
+      "slug": "mummy-pinball",
+      "image": "https://assets.isthereanydeal.com/018d937f-714e-723c-9e42-947dcdeca61f/banner400.jpg?t=1786496735",
+      "steamAppId": 2395890,
+      "steamReview": {
+        "score": 100,
+        "count": 1,
+        "label": "Positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/2395890/"
+      }
+    },
+    {
+      "itadId": "018d937f-71f5-7148-8231-6c2413cdb4f3",
+      "xboxBigId": "9MV2TRX701DG",
+      "title": "Werewolf Pinball",
+      "slug": "werewolf-pinball",
+      "image": "https://assets.isthereanydeal.com/018d937f-71f5-7148-8231-6c2413cdb4f3/banner400.jpg?t=1786494918",
+      "steamAppId": 2395910,
+      "steamReview": {
+        "score": 100,
+        "count": 12,
+        "label": "Positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/2395910/"
+      }
+    },
+    {
+      "itadId": "018d937e-fd8d-73c0-b39e-365032ec4d3b",
+      "xboxBigId": "9P675WH90SB4",
+      "title": "Children of Morta",
+      "slug": "children-of-morta",
+      "image": "https://assets.isthereanydeal.com/018d937e-fd8d-73c0-b39e-365032ec4d3b/banner400.jpg?t=1796734814",
+      "steamAppId": 330020,
+      "steamReview": {
+        "score": 88,
+        "count": 18684,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/330020/"
+      }
+    },
+    {
+      "itadId": "018d937f-696d-7068-a8be-10d17e7a1e39",
+      "xboxBigId": "9PC15H56NGJK",
+      "title": "Amnesia: The Bunker",
+      "slug": "amnesia-the-bunker",
+      "image": "https://assets.isthereanydeal.com/018d937f-696d-7068-a8be-10d17e7a1e39/banner400.jpg?t=1786609508",
+      "steamAppId": 1944430,
+      "steamReview": {
+        "score": 93,
+        "count": 10903,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1944430/"
+      }
+    },
+    {
+      "itadId": "018d937f-637d-71ac-9931-99186950d991",
+      "xboxBigId": "9NDC5LJS839S",
+      "title": "Call of the Wild: The Angler™",
+      "slug": "call-of-the-wild-the-angler",
+      "image": "https://assets.isthereanydeal.com/018d937f-637d-71ac-9931-99186950d991/banner400.jpg?t=1786210239",
+      "steamAppId": 1408610,
+      "steamReview": {
+        "score": 64,
+        "count": 6174,
+        "label": "Variadas",
+        "tone": "mixed",
+        "url": "https://store.steampowered.com/app/1408610/"
+      }
+    },
+    {
+      "itadId": "018d937f-7817-70dc-97fd-6ab0aa8acd56",
+      "xboxBigId": "9NPM66D1SVW7",
+      "title": "Horror Pinball Bundle",
+      "slug": "horror-pinball-bundle",
+      "image": "https://assets.isthereanydeal.com/018d937f-7817-70dc-97fd-6ab0aa8acd56/banner400.jpg?t=1786493716",
+      "steamAppId": null,
+      "steamReview": null
+    },
+    {
+      "itadId": "018d937f-2b2c-7038-bc3a-62a9f2754a4d",
+      "xboxBigId": "9NH5HN11FG4M",
+      "title": "Unpacking",
+      "slug": "unpacking",
+      "image": "https://assets.isthereanydeal.com/018d937f-2b2c-7038-bc3a-62a9f2754a4d/banner400.jpg?t=1789440324",
+      "steamAppId": 1135690,
+      "steamReview": {
+        "score": 93,
+        "count": 35676,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1135690/"
+      }
+    },
+    {
+      "itadId": "018d937f-3a69-719a-a766-acba4a891b96",
+      "xboxBigId": "9N7CJX93ZGWN",
+      "title": "Chivalry 2",
+      "slug": "chivalry-2",
+      "image": "https://assets.isthereanydeal.com/018d937f-3a69-719a-a766-acba4a891b96/banner400.jpg?t=1786390865",
+      "steamAppId": 1824220,
+      "steamReview": {
+        "score": 79,
+        "count": 47795,
+        "label": "Mayormente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1824220/"
+      }
+    },
+    {
+      "itadId": "018d937f-6ec3-7394-a32b-815e221db928",
+      "xboxBigId": "9NS6HRJ20RPC",
+      "title": "Speed Truck Racing",
+      "slug": "speed-truck-racing",
+      "image": "https://assets.isthereanydeal.com/018d937f-6ec3-7394-a32b-815e221db928/banner400.jpg?t=1793657138",
+      "steamAppId": 2492340,
+      "steamReview": {
+        "score": 0,
+        "count": 1,
+        "label": "Muy negativas",
+        "tone": "negative",
+        "url": "https://store.steampowered.com/app/2492340/"
+      }
+    },
+    {
+      "itadId": "018d937f-09d2-716c-8840-0fb501750792",
+      "xboxBigId": "9P5NHF9ZP4ST",
+      "title": "Her Story",
+      "slug": "her-story",
+      "image": "https://assets.isthereanydeal.com/018d937f-09d2-716c-8840-0fb501750792/banner400.jpg?t=1789840809",
+      "steamAppId": 368370,
+      "steamReview": {
+        "score": 89,
+        "count": 8440,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/368370/"
+      }
+    },
+    {
+      "itadId": "018d937e-ffcb-7090-86b1-42470d5d99d9",
+      "xboxBigId": "9NSPSNLV2XQL",
+      "title": "Kingdom Rush Frontiers",
+      "slug": "kingdom-rush-frontiers",
+      "image": "https://assets.isthereanydeal.com/018d937e-ffcb-7090-86b1-42470d5d99d9/banner400.jpg?t=1797559528",
+      "steamAppId": 458710,
+      "steamReview": {
+        "score": 96,
+        "count": 10615,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/458710/"
+      }
+    },
+    {
+      "itadId": "018d937f-179a-7363-8612-8361000c5606",
+      "xboxBigId": "9NZL91Q08XRV",
+      "title": "Haven",
+      "slug": "haven",
+      "image": "https://assets.isthereanydeal.com/018d937f-179a-7363-8612-8361000c5606/banner400.jpg?t=1786642568",
+      "steamAppId": 983970,
+      "steamReview": {
+        "score": 88,
+        "count": 5344,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/983970/"
+      }
+    },
+    {
+      "itadId": "018d937f-2275-70ae-a4ef-b3f22b97aa4e",
+      "xboxBigId": "9NGM563V3MTN",
+      "title": "Kingdom Rush Origins",
+      "slug": "kingdom-rush-origins",
+      "image": "https://assets.isthereanydeal.com/018d937f-2275-70ae-a4ef-b3f22b97aa4e/banner400.jpg?t=1797595273",
+      "steamAppId": 816340,
+      "steamReview": {
+        "score": 95,
+        "count": 7912,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/816340/"
+      }
+    },
+    {
+      "itadId": "018d937f-74ee-71a5-b49c-34af62232487",
+      "xboxBigId": "9P9FJCK32PMT",
+      "title": "MechWarrior 5: Clans",
+      "slug": "mechwarrior-5-clans",
+      "image": "https://assets.isthereanydeal.com/018d937f-74ee-71a5-b49c-34af62232487/banner400.jpg?t=1790905298",
+      "steamAppId": 2000890,
+      "steamReview": {
+        "score": 74,
+        "count": 5701,
+        "label": "Mayormente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/2000890/"
+      }
+    },
+    {
+      "itadId": "018d937f-50ea-72a6-9112-a81e283ad3a2",
+      "xboxBigId": "9MWQ4NQ5WX37",
+      "title": "Doki Doki Literature Club Plus!",
+      "slug": "doki-doki-literature-club-plus",
+      "image": "https://assets.isthereanydeal.com/018d937f-50ea-72a6-9112-a81e283ad3a2/banner400.jpg?t=1786901118",
+      "steamAppId": 1388880,
+      "steamReview": {
+        "score": 97,
+        "count": 31572,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1388880/"
+      }
+    },
+    {
+      "itadId": "018d937f-15e1-70aa-9eb2-324de56503fe",
+      "xboxBigId": "9P2DPF815DG8",
+      "title": "Shovel Knight: Treasure Trove",
+      "slug": "shovel-knight-treasure-trove",
+      "image": "https://assets.isthereanydeal.com/018d937f-15e1-70aa-9eb2-324de56503fe/banner400.jpg?t=1797529231",
+      "steamAppId": 250760,
+      "steamReview": {
+        "score": 95,
+        "count": 14322,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/250760/"
+      }
+    },
+    {
+      "itadId": "018d937f-0ffd-73b3-b82b-a8e1b55c22c9",
+      "xboxBigId": "9NT8XR7D5L00",
+      "title": "Battle Chasers: Nightwar",
+      "slug": "battle-chasers-nightwar",
+      "image": "https://assets.isthereanydeal.com/018d937f-0ffd-73b3-b82b-a8e1b55c22c9/banner400.jpg?t=1786134729",
+      "steamAppId": 451020,
+      "steamReview": {
+        "score": 87,
+        "count": 5621,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/451020/"
+      }
+    },
+    {
+      "itadId": "018d937f-17f5-702a-ae44-54150f0c8c6d",
+      "xboxBigId": "9N52LRVRFGD7",
+      "title": "Repentant",
+      "slug": "repentant",
+      "image": "https://assets.isthereanydeal.com/018d937f-17f5-702a-ae44-54150f0c8c6d/banner400.jpg?t=1789191619",
+      "steamAppId": 874370,
+      "steamReview": {
+        "score": 69,
+        "count": 53,
+        "label": "Variadas",
+        "tone": "mixed",
+        "url": "https://store.steampowered.com/app/874370/"
+      }
+    },
+    {
+      "itadId": "018d937f-6b49-707e-8a45-33e98a68ad77",
+      "xboxBigId": "9NMZ9JKBJ6RM",
+      "title": "Horror Adventure",
+      "slug": "horror-adventure",
+      "image": "https://assets.isthereanydeal.com/018d937f-6b49-707e-8a45-33e98a68ad77/banner400.jpg?t=1789413933",
+      "steamAppId": 2292610,
+      "steamReview": {
+        "score": 27,
+        "count": 11,
+        "label": "Mayormente negativas",
+        "tone": "negative",
+        "url": "https://store.steampowered.com/app/2292610/"
+      }
+    },
+    {
+      "itadId": "018d937f-64a9-72b1-9fdf-b15610acdfff",
+      "xboxBigId": "9PGQX40C87LH",
+      "title": "Wylde Flowers",
+      "slug": "wylde-flowers",
+      "image": "https://assets.isthereanydeal.com/018d937f-64a9-72b1-9fdf-b15610acdfff/banner400.jpg?t=1787615115",
+      "steamAppId": 1896700,
+      "steamReview": {
+        "score": 95,
+        "count": 2370,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1896700/"
+      }
+    },
+    {
+      "itadId": "018d937f-64e8-73ff-b9b0-8449b0a8eb8c",
+      "xboxBigId": "9P9VNSQK1W3K",
+      "title": "Brotato",
+      "slug": "brotato",
+      "image": "https://assets.isthereanydeal.com/018d937f-64e8-73ff-b9b0-8449b0a8eb8c/banner400.jpg?t=1797574529",
+      "steamAppId": 1942280,
+      "steamReview": {
+        "score": 95,
+        "count": 116862,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1942280/"
+      }
+    },
+    {
+      "itadId": "018d937f-2998-7044-874d-26ecb30c4e4b",
+      "xboxBigId": "9P9C1HB78K05",
+      "title": "VA-11 Hall-A: Cyberpunk Bartender Action",
+      "slug": "va-11-hall-a-cyberpunk-bartender-action",
+      "image": "https://assets.isthereanydeal.com/018d937f-2998-7044-874d-26ecb30c4e4b/banner400.jpg?t=1786144965",
+      "steamAppId": 447530,
+      "steamReview": {
+        "score": 97,
+        "count": 34093,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/447530/"
+      }
+    },
+    {
+      "itadId": "018d937f-037b-72ec-bb12-226c3ec8334b",
+      "xboxBigId": "9P8XJRLCLH2P",
+      "title": "Moonlighter",
+      "slug": "moonlighter",
+      "image": "https://assets.isthereanydeal.com/018d937f-037b-72ec-bb12-226c3ec8334b/banner400.jpg?t=1796733923",
+      "steamAppId": 606150,
+      "steamReview": {
+        "score": 82,
+        "count": 17467,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/606150/"
+      }
+    },
+    {
+      "itadId": "0192e350-e689-72be-821c-16133edec2af",
+      "xboxBigId": "9P8V7HR160B4",
+      "title": "CloverPit",
+      "slug": "cloverpit",
+      "image": "https://assets.isthereanydeal.com/0192e350-e689-72be-821c-16133edec2af/banner400.jpg?t=1796944821",
+      "steamAppId": 3314790,
+      "steamReview": {
+        "score": 90,
+        "count": 25760,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/3314790/"
+      }
+    },
+    {
+      "itadId": "018d937f-3476-72c0-a610-b722852fbfe4",
+      "xboxBigId": "9NTRP15DJPM0",
+      "title": "Acres",
+      "slug": "acres",
+      "image": "https://assets.isthereanydeal.com/018d937f-3476-72c0-a610-b722852fbfe4/banner400.jpg?t=1790980277",
+      "steamAppId": 2460920,
+      "steamReview": {
+        "score": 80,
+        "count": 210,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/2460920/"
+      }
+    },
+    {
+      "itadId": "019a0f7e-584c-71a9-985b-2b600dae0935",
+      "xboxBigId": "9NKV6V3Q0CV9",
+      "title": "The Jackbox Big Bang Bundle",
+      "slug": "the-jackbox-big-bang-bundle",
+      "image": "https://assets.isthereanydeal.com/019a0f7e-584c-71a9-985b-2b600dae0935/banner400.jpg?t=1787872544",
+      "steamAppId": null,
+      "steamReview": null
+    },
+    {
+      "itadId": "018d937f-67bc-7318-81ea-a81762dbc27e",
+      "xboxBigId": "9MZ31615Q33X",
+      "title": "Convenience Stories",
+      "slug": "convenience-stories",
+      "image": "https://assets.isthereanydeal.com/018d937f-67bc-7318-81ea-a81762dbc27e/banner400.jpg?t=1790943370",
+      "steamAppId": 2119650,
+      "steamReview": {
+        "score": 90,
+        "count": 282,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/2119650/"
+      }
+    },
+    {
+      "itadId": "018d937f-6e61-7358-9fd6-52813e22a49a",
+      "xboxBigId": "9N2PC52B8KG7",
+      "title": "Silver Screen Story",
+      "slug": "silver-screen-story",
+      "image": "https://assets.isthereanydeal.com/018d937f-6e61-7358-9fd6-52813e22a49a/banner400.jpg?t=1790876781",
+      "steamAppId": 2101290,
+      "steamReview": {
+        "score": 66,
+        "count": 66,
+        "label": "Variadas",
+        "tone": "mixed",
+        "url": "https://store.steampowered.com/app/2101290/"
+      }
+    },
+    {
+      "itadId": "018d937f-3e9f-7353-a335-e3bc1d901ae3",
+      "xboxBigId": "9PLD3NB588ZL",
+      "title": "Library Of Ruina",
+      "slug": "library-of-ruina",
+      "image": "https://assets.isthereanydeal.com/018d937f-3e9f-7353-a335-e3bc1d901ae3/banner400.jpg?t=1790929046",
+      "steamAppId": 1256670,
+      "steamReview": {
+        "score": 94,
+        "count": 42337,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1256670/"
+      }
+    },
+    {
+      "itadId": "018d937f-138d-724f-82bb-f180b2ea819a",
+      "xboxBigId": "9P6CVNVMK56R",
+      "title": "Katana ZERO",
+      "slug": "katana-zero",
+      "image": "https://assets.isthereanydeal.com/018d937f-138d-724f-82bb-f180b2ea819a/banner400.jpg?t=1786395107",
+      "steamAppId": 460950,
+      "steamReview": {
+        "score": 97,
+        "count": 66865,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/460950/"
+      }
+    },
+    {
+      "itadId": "018d937f-12d6-72dc-881c-a0f659566292",
+      "xboxBigId": "9NFH87TN64ND",
+      "title": "Valkyria Chronicles™",
+      "slug": "valkyria-chronicles",
+      "image": "https://assets.isthereanydeal.com/018d937f-12d6-72dc-881c-a0f659566292/banner400.jpg?t=1787252726",
+      "steamAppId": 294860,
+      "steamReview": {
+        "score": 89,
+        "count": 10914,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/294860/"
+      }
+    },
+    {
+      "itadId": "018d937f-4601-71cf-bd0f-19763b5382fe",
+      "xboxBigId": "9PMHGHXLGLJM",
+      "title": "ANNO: Mutationem",
+      "slug": "anno-mutationem",
+      "image": "https://assets.isthereanydeal.com/018d937f-4601-71cf-bd0f-19763b5382fe/banner400.jpg?t=1786385491",
+      "steamAppId": 1368030,
+      "steamReview": {
+        "score": 80,
+        "count": 5902,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1368030/"
+      }
+    },
+    {
+      "itadId": "018d937f-1625-73e2-a649-de2bb9458420",
+      "xboxBigId": "9NK78DF207SD",
+      "title": "A Short Hike",
+      "slug": "a-short-hike",
+      "image": "https://assets.isthereanydeal.com/018d937f-1625-73e2-a649-de2bb9458420/banner400.jpg?t=1797390922",
+      "steamAppId": 1055540,
+      "steamReview": {
+        "score": 99,
+        "count": 19644,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1055540/"
+      }
+    },
+    {
+      "itadId": "018d937f-243d-729a-971b-5527567ec838",
+      "xboxBigId": "9MZH0GG41HL9",
+      "title": "Wizard of Legend",
+      "slug": "wizard-of-legend",
+      "image": "https://assets.isthereanydeal.com/018d937f-243d-729a-971b-5527567ec838/banner400.jpg?t=1788996625",
+      "steamAppId": 445980,
+      "steamReview": {
+        "score": 91,
+        "count": 17380,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/445980/"
+      }
+    },
+    {
+      "itadId": "018d937f-6ee7-7261-93d8-0a6c485a5515",
+      "xboxBigId": "9PLP9LSKB6WV",
+      "title": "Botany Manor",
+      "slug": "botany-manor",
+      "image": "https://assets.isthereanydeal.com/018d937f-6ee7-7261-93d8-0a6c485a5515/banner400.jpg?t=1786554642",
+      "steamAppId": 1425350,
+      "steamReview": {
+        "score": 94,
+        "count": 1071,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1425350/"
+      }
+    },
+    {
+      "itadId": "018d937f-79b2-70e7-a087-563c023b8fa5",
+      "xboxBigId": "9NXM59F1JKFD",
+      "title": "Duck Detective: The Secret Salami",
+      "slug": "duck-detective-the-secret-salami",
+      "image": "https://assets.isthereanydeal.com/018d937f-79b2-70e7-a087-563c023b8fa5/banner400.jpg?t=1796231113",
+      "steamAppId": 2637990,
+      "steamReview": {
+        "score": 94,
+        "count": 6231,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/2637990/"
+      }
+    },
+    {
+      "itadId": "018d937f-342c-722a-b304-59e00b2b3524",
+      "xboxBigId": "9N3K4M5K357L",
+      "title": "Nuclear Throne",
+      "slug": "nuclear-throne",
+      "image": "https://assets.isthereanydeal.com/018d937f-342c-722a-b304-59e00b2b3524/banner400.jpg?t=1794831635",
+      "steamAppId": 242680,
+      "steamReview": {
+        "score": 96,
+        "count": 15229,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/242680/"
+      }
+    },
+    {
+      "itadId": "018d937f-6b8a-7175-b5d1-91d8059dd011",
+      "xboxBigId": "9NRS9QBKNQM5",
+      "title": "Dead Cells: Return To Castlevania Bundle",
+      "slug": "dead-cells-return-to-castlevania-bundle",
+      "image": "https://assets.isthereanydeal.com/018d937f-6b8a-7175-b5d1-91d8059dd011/banner400.jpg?t=1786229716",
+      "steamAppId": null,
+      "steamReview": null
+    },
+    {
+      "itadId": "018d937f-6cfa-70dd-aec3-4627cf8ebadf",
+      "xboxBigId": "9P3MN5SQH69B",
+      "title": "Cassette Beasts: Deluxe Edition",
+      "slug": "cassette-beasts-deluxe-edition",
+      "image": "https://assets.isthereanydeal.com/018d937f-6cfa-70dd-aec3-4627cf8ebadf/banner400.jpg?t=1787004360",
+      "steamAppId": null,
+      "steamReview": null
+    },
+    {
+      "itadId": "018d937f-25ea-7195-afff-5c2904e607ac",
+      "xboxBigId": "9WZDNCRFHWFH",
+      "title": "Halo: Spartan Assault",
+      "slug": "halo-spartan-assault",
+      "image": "https://assets.isthereanydeal.com/018d937f-25ea-7195-afff-5c2904e607ac/banner400.jpg?t=1786400758",
+      "steamAppId": 277430,
+      "steamReview": {
+        "score": 78,
+        "count": 4434,
+        "label": "Mayormente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/277430/"
+      }
+    },
+    {
+      "itadId": "018d937f-330f-7041-9f96-a56c95aba639",
+      "xboxBigId": "9WZDNCRFJBFJ",
+      "title": "Halo: Spartan Strike",
+      "slug": "halo-spartan-strike",
+      "image": "https://assets.isthereanydeal.com/018d937f-330f-7041-9f96-a56c95aba639/banner400.jpg?t=1790270428",
+      "steamAppId": 324570,
+      "steamReview": {
+        "score": 79,
+        "count": 1662,
+        "label": "Mayormente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/324570/"
+      }
+    },
+    {
+      "itadId": "018d937f-5f28-7196-8b07-a62330f9ecb7",
+      "xboxBigId": "9P2Z4ZP862VP",
+      "title": "Ghostlore",
+      "slug": "ghostlore",
+      "image": "https://assets.isthereanydeal.com/018d937f-5f28-7196-8b07-a62330f9ecb7/banner400.jpg?t=1788684606",
+      "steamAppId": 1783280,
+      "steamReview": {
+        "score": 81,
+        "count": 708,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1783280/"
+      }
+    },
+    {
+      "itadId": "018d937f-42c1-735a-bd39-46c3936d5fd0",
+      "xboxBigId": "9NFM39PSFXJD",
+      "title": "Townscaper",
+      "slug": "townscaper",
+      "image": "https://assets.isthereanydeal.com/018d937f-42c1-735a-bd39-46c3936d5fd0/banner400.jpg?t=1797637237",
+      "steamAppId": 1291340,
+      "steamReview": {
+        "score": 95,
+        "count": 20153,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1291340/"
+      }
+    },
+    {
+      "itadId": "018d937f-0c79-7287-a46c-67c271e0c562",
+      "xboxBigId": "9NM6NG7KNHWJ",
+      "title": "FINAL FANTASY XII THE ZODIAC AGE",
+      "slug": "final-fantasy-xii-the-zodiac-age",
+      "image": "https://assets.isthereanydeal.com/018d937f-0c79-7287-a46c-67c271e0c562/banner400.jpg?t=1786487721",
+      "steamAppId": 595520,
+      "steamReview": {
+        "score": 88,
+        "count": 8903,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/595520/"
+      }
+    },
+    {
+      "itadId": "018d937f-42e3-72c5-a47f-3c66548b8525",
+      "xboxBigId": "9PL36RW9ZTPW",
+      "title": "Rubber Bandits",
+      "slug": "rubber-bandits",
+      "image": "https://assets.isthereanydeal.com/018d937f-42e3-72c5-a47f-3c66548b8525/banner400.jpg?t=1786210585",
+      "steamAppId": 1206610,
+      "steamReview": {
+        "score": 84,
+        "count": 5662,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1206610/"
+      }
+    },
+    {
+      "itadId": "018d937f-179d-70dc-95e3-6ea9cb60f7f6",
+      "xboxBigId": "9MZZNL8J2MSZ",
+      "title": "Broken Age",
+      "slug": "broken-age",
+      "image": "https://assets.isthereanydeal.com/018d937f-179d-70dc-95e3-6ea9cb60f7f6/banner400.jpg?t=1797449131",
+      "steamAppId": 232790,
+      "steamReview": {
+        "score": 83,
+        "count": 4640,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/232790/"
+      }
+    },
+    {
+      "itadId": "018d937f-66c1-7080-9e12-7a5d187fb70e",
+      "xboxBigId": "9NWF05VWQCS8",
+      "title": "Trinity Fusion",
+      "slug": "trinity-fusion",
+      "image": "https://assets.isthereanydeal.com/018d937f-66c1-7080-9e12-7a5d187fb70e/banner400.jpg?t=1794582631",
+      "steamAppId": 1911360,
+      "steamReview": {
+        "score": 84,
+        "count": 707,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1911360/"
+      }
+    },
+    {
+      "itadId": "018d937f-2b4b-72f9-ab75-bc33784a295d",
+      "xboxBigId": "9NKVX66J0ZSK",
+      "title": "Dead Cells",
+      "slug": "dead-cells",
+      "image": "https://assets.isthereanydeal.com/018d937f-2b4b-72f9-ab75-bc33784a295d/banner400.jpg?t=1796957417",
+      "steamAppId": 588650,
+      "steamReview": {
+        "score": 97,
+        "count": 158190,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/588650/"
+      }
+    },
+    {
+      "itadId": "018d937f-3ce8-71b0-81d4-3cdeff7e8fb9",
+      "xboxBigId": "9NTS2D1Q294V",
+      "title": "Trailmakers Deluxe Edition",
+      "slug": "trailmakers-deluxe-edition",
+      "image": "https://assets.isthereanydeal.com/018d937f-3ce8-71b0-81d4-3cdeff7e8fb9/banner400.jpg",
+      "steamAppId": null,
+      "steamReview": null
+    },
+    {
+      "itadId": "01961056-6a6f-73ef-9e1e-847f4dc5c220",
+      "xboxBigId": "9NNF9D2XN4KJ",
+      "title": "Cassette Beasts - New Wirral Edition",
+      "slug": "cassette-beasts-new-wirral-edition",
+      "image": "https://assets.isthereanydeal.com/01961056-6a6f-73ef-9e1e-847f4dc5c220/banner400.jpg?t=1787037655",
+      "steamAppId": null,
+      "steamReview": null
+    },
+    {
+      "itadId": "018d937f-6bcf-70e2-b054-ef6711c8ea3f",
+      "xboxBigId": "9P59T1VN28J1",
+      "title": "Biz Builder Delux",
+      "slug": "biz-builder-delux",
+      "image": "https://assets.isthereanydeal.com/018d937f-6bcf-70e2-b054-ef6711c8ea3f/banner400.jpg?t=1790897248",
+      "steamAppId": 2102480,
+      "steamReview": {
+        "score": 61,
+        "count": 34,
+        "label": "Variadas",
+        "tone": "mixed",
+        "url": "https://store.steampowered.com/app/2102480/"
+      }
+    },
+    {
+      "itadId": "018d937f-7a35-720e-991a-2df93d84fee5",
+      "xboxBigId": "9P6P437Z90CL",
+      "title": "TV Studio Story",
+      "slug": "tv-studio-story",
+      "image": "https://assets.isthereanydeal.com/018d937f-7a35-720e-991a-2df93d84fee5/banner400.jpg?t=1790959552",
+      "steamAppId": 2732020,
+      "steamReview": {
+        "score": 85,
+        "count": 80,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/2732020/"
+      }
+    },
+    {
+      "itadId": "018d937f-79b5-73b0-97f3-262f1a5f1fec",
+      "xboxBigId": "9MXF0F1L4P8H",
+      "title": "Metal: Hellsinger - Complete Edition",
+      "slug": "metal-hellsinger-complete-edition",
+      "image": "https://assets.isthereanydeal.com/018d937f-79b5-73b0-97f3-262f1a5f1fec/banner400.jpg?t=1788306044",
+      "steamAppId": null,
+      "steamReview": null
+    },
+    {
+      "itadId": "018d937f-62ed-734c-8f2d-160f98eb0029",
+      "xboxBigId": "9NN01JN2HG7B",
+      "title": "Pool Slide Story",
+      "slug": "pool-slide-story",
+      "image": "https://assets.isthereanydeal.com/018d937f-62ed-734c-8f2d-160f98eb0029/banner400.jpg?t=1790968565",
+      "steamAppId": 1933980,
+      "steamReview": {
+        "score": 90,
+        "count": 199,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1933980/"
+      }
+    },
+    {
+      "itadId": "0198858a-6ccb-73ae-8c36-05dd97b905e1",
+      "xboxBigId": "9N5JTDPCWB91",
+      "title": "Chained Echoes Complete Edition",
+      "slug": "chained-echoes-complete-edition",
+      "image": "https://assets.isthereanydeal.com/0198858a-6ccb-73ae-8c36-05dd97b905e1/banner400.jpg?t=1788563117",
+      "steamAppId": null,
+      "steamReview": null
+    },
+    {
+      "itadId": "018d937f-1c8b-7346-8b5b-2004b78b5203",
+      "xboxBigId": "9NXJ8VXN1TR6",
+      "title": "Tyranny - Gold Edition",
+      "slug": "tyranny-gold-edition",
+      "image": "https://assets.isthereanydeal.com/018d937f-1c8b-7346-8b5b-2004b78b5203/banner400.jpg?t=1786659021",
+      "steamAppId": null,
+      "steamReview": null
+    },
+    {
+      "itadId": "018d937e-f835-710c-b95b-928e277b187e",
+      "xboxBigId": "9MWR1NC6VQ6L",
+      "title": "Stardew Valley",
+      "slug": "stardew-valley",
+      "image": "https://assets.isthereanydeal.com/018d937e-f835-710c-b95b-928e277b187e/banner400.jpg?t=1786566930",
+      "steamAppId": 413150,
+      "steamReview": {
+        "score": 98,
+        "count": 911086,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/413150/"
+      }
+    },
+    {
+      "itadId": "018d937f-0c8a-7023-9e85-caef913682e9",
+      "xboxBigId": "9P31WJ3N46KB",
+      "title": "Unsighted",
+      "slug": "unsighted",
+      "image": "https://assets.isthereanydeal.com/018d937f-0c8a-7023-9e85-caef913682e9/banner400.jpg?t=1786906832",
+      "steamAppId": 1062110,
+      "steamReview": {
+        "score": 93,
+        "count": 1906,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1062110/"
+      }
+    },
+    {
+      "itadId": "018d937f-4658-7208-85bf-2ae3546db48c",
+      "xboxBigId": "9PH1Q5TKPQCQ",
+      "title": "Midnight Fight Express",
+      "slug": "midnight-fight-express",
+      "image": "https://assets.isthereanydeal.com/018d937f-4658-7208-85bf-2ae3546db48c/banner400.jpg?t=1789581307",
+      "steamAppId": 1390410,
+      "steamReview": {
+        "score": 90,
+        "count": 2038,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1390410/"
+      }
+    },
+    {
+      "itadId": "018d937f-3a19-7298-991b-01600168da5b",
+      "xboxBigId": "9N7KBCL0NC5H",
+      "title": "Unsouled",
+      "slug": "unsouled",
+      "image": "https://assets.isthereanydeal.com/018d937f-3a19-7298-991b-01600168da5b/banner400.jpg?t=1786580719",
+      "steamAppId": 1042920,
+      "steamReview": {
+        "score": 71,
+        "count": 273,
+        "label": "Mayormente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1042920/"
+      }
+    },
+    {
+      "itadId": "018d937f-2d22-70ed-b75c-8f4fb91b668e",
+      "xboxBigId": "9P47H1RVDWWW",
+      "title": "Zero Escape: The Nonary Games",
+      "slug": "zero-escape-the-nonary-games",
+      "image": "https://assets.isthereanydeal.com/018d937f-2d22-70ed-b75c-8f4fb91b668e/banner400.jpg?t=1788557420",
+      "steamAppId": 477740,
+      "steamReview": {
+        "score": 92,
+        "count": 7154,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/477740/"
+      }
+    },
+    {
+      "itadId": "018d937f-362e-70cd-a1ad-d31f21e6ef9d",
+      "xboxBigId": "9NR6DRNCZS5Z",
+      "title": "DYSMANTLE",
+      "slug": "dysmantle",
+      "image": "https://assets.isthereanydeal.com/018d937f-362e-70cd-a1ad-d31f21e6ef9d/banner400.jpg?t=1788819028",
+      "steamAppId": 846770,
+      "steamReview": {
+        "score": 90,
+        "count": 11128,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/846770/"
+      }
+    },
+    {
+      "itadId": "018d937f-1384-7171-b4f6-f2ec7a3d2fb1",
+      "xboxBigId": "9P4Z4TW66LPV",
+      "title": "The Gardens Between",
+      "slug": "the-gardens-between",
+      "image": "https://assets.isthereanydeal.com/018d937f-1384-7171-b4f6-f2ec7a3d2fb1/banner400.jpg?t=1786739451",
+      "steamAppId": 600990,
+      "steamReview": {
+        "score": 93,
+        "count": 2369,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/600990/"
+      }
+    },
+    {
+      "itadId": "018d937f-6387-706a-bb74-6955283c1c6d",
+      "xboxBigId": "9PMLQCX6FZZX",
+      "title": "Anime Studio Story",
+      "slug": "anime-studio-story",
+      "image": "https://assets.isthereanydeal.com/018d937f-6387-706a-bb74-6955283c1c6d/banner400.jpg?t=1790876438",
+      "steamAppId": 1933970,
+      "steamReview": {
+        "score": 74,
+        "count": 93,
+        "label": "Mayormente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1933970/"
+      }
+    },
+    {
+      "itadId": "018d937f-666b-7193-b86a-74afd4b067b5",
+      "xboxBigId": "9N4HPMQGNCMD",
+      "title": "8-Bit Farm",
+      "slug": "8-bit-farm",
+      "image": "https://assets.isthereanydeal.com/018d937f-666b-7193-b86a-74afd4b067b5/banner400.jpg?t=1790889179",
+      "steamAppId": 2074810,
+      "steamReview": {
+        "score": 52,
+        "count": 48,
+        "label": "Variadas",
+        "tone": "mixed",
+        "url": "https://store.steampowered.com/app/2074810/"
+      }
+    },
+    {
+      "itadId": "018d937f-47cc-7291-8feb-1d56b0646fe1",
+      "xboxBigId": "9P0FQ0XCV0LB",
+      "title": "Bugsnax",
+      "slug": "bugsnax",
+      "image": "https://assets.isthereanydeal.com/018d937f-47cc-7291-8feb-1d56b0646fe1/banner400.jpg?t=1787419246",
+      "steamAppId": 674140,
+      "steamReview": {
+        "score": 97,
+        "count": 8960,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/674140/"
+      }
+    },
+    {
+      "itadId": "01926c0e-07f1-71fa-8c62-e960c0e9848a",
+      "xboxBigId": "9MZ3LCM4503G",
+      "title": "Kingdom Two Crowns: Olympus Edition",
+      "slug": "kingdom-two-crowns-olympus-edition",
+      "image": "https://assets.isthereanydeal.com/01926c0e-07f1-71fa-8c62-e960c0e9848a/banner400.jpg?t=1796136654",
+      "steamAppId": null,
+      "steamReview": null
+    },
+    {
+      "itadId": "018d937f-6603-73b4-813c-c2c7704a75f0",
+      "xboxBigId": "9NSH0NQPGWWT",
+      "title": "Epic Astro Story",
+      "slug": "epic-astro-story",
+      "image": "https://assets.isthereanydeal.com/018d937f-6603-73b4-813c-c2c7704a75f0/banner400.jpg?t=1790929641",
+      "steamAppId": 2072140,
+      "steamReview": {
+        "score": 84,
+        "count": 46,
+        "label": "Positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/2072140/"
+      }
+    },
+    {
+      "itadId": "018d937f-3128-73c4-9667-9492e740780c",
+      "xboxBigId": "9P1P5Q3BNM7J",
+      "title": "Phoenix Point",
+      "slug": "phoenix-point",
+      "image": "https://assets.isthereanydeal.com/018d937f-3128-73c4-9667-9492e740780c/banner400.jpg?t=1797536725",
+      "steamAppId": 839770,
+      "steamReview": {
+        "score": 73,
+        "count": 5461,
+        "label": "Mayormente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/839770/"
+      }
+    },
+    {
+      "itadId": "01932377-1583-733f-a248-4b32e9b6858a",
+      "xboxBigId": "9N91XRF1F72W",
+      "title": "Snowboard Legends",
+      "slug": "snowboard-legends",
+      "image": "https://assets.isthereanydeal.com/01932377-1583-733f-a248-4b32e9b6858a/banner400.jpg?t=1789414852",
+      "steamAppId": 3276800,
+      "steamReview": {
+        "score": 66,
+        "count": 3,
+        "label": "Variadas",
+        "tone": "mixed",
+        "url": "https://store.steampowered.com/app/3276800/"
+      }
+    },
+    {
+      "itadId": "018d9666-2d21-7226-9d0a-2f065a2f7585",
+      "xboxBigId": "9P6DMQ85NRC6",
+      "title": "FMV DETECTIVE",
+      "slug": "fmv-detective",
+      "image": "https://assets.isthereanydeal.com/018d9666-2d21-7226-9d0a-2f065a2f7585/banner400.jpg?t=1786232466",
+      "steamAppId": null,
+      "steamReview": null
+    },
+    {
+      "itadId": "018d937f-6508-726d-b73f-cda3b16a4518",
+      "xboxBigId": "9PD91WRDFKND",
+      "title": "Airoheart",
+      "slug": "airoheart",
+      "image": "https://assets.isthereanydeal.com/018d937f-6508-726d-b73f-cda3b16a4518/banner400.jpg?t=1790906236",
+      "steamAppId": 1493940,
+      "steamReview": {
+        "score": 58,
+        "count": 63,
+        "label": "Variadas",
+        "tone": "mixed",
+        "url": "https://store.steampowered.com/app/1493940/"
+      }
+    },
+    {
+      "itadId": "018d937f-283e-70ce-8ac7-49663e911df1",
+      "xboxBigId": "9PC4C9NLP3ZD",
+      "title": "Dicey Dungeons",
+      "slug": "dicey-dungeons",
+      "image": "https://assets.isthereanydeal.com/018d937f-283e-70ce-8ac7-49663e911df1/banner400.jpg?t=1786644638",
+      "steamAppId": 861540,
+      "steamReview": {
+        "score": 88,
+        "count": 10518,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/861540/"
+      }
+    },
+    {
+      "itadId": "018d937f-62d2-714e-8c85-14b95d125f6b",
+      "xboxBigId": "9PG4H899ZDC4",
+      "title": "Little Noah: Scion of Paradise",
+      "slug": "little-noah-scion-of-paradise",
+      "image": "https://assets.isthereanydeal.com/018d937f-62d2-714e-8c85-14b95d125f6b/banner400.jpg?t=1787681102",
+      "steamAppId": 1883260,
+      "steamReview": {
+        "score": 92,
+        "count": 2205,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1883260/"
+      }
+    },
+    {
+      "itadId": "018d937f-6136-71e4-a7d4-088a2bfa5ba4",
+      "xboxBigId": "9NR7XDNVP5SW",
+      "title": "As Dusk Falls",
+      "slug": "as-dusk-falls",
+      "image": "https://assets.isthereanydeal.com/018d937f-6136-71e4-a7d4-088a2bfa5ba4/banner400.jpg?t=1787012458",
+      "steamAppId": 1341820,
+      "steamReview": {
+        "score": 90,
+        "count": 3793,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1341820/"
+      }
+    },
+    {
+      "itadId": "018d937e-f969-72ed-a245-152dad151e29",
+      "xboxBigId": "BWT2GPVWCH2F",
+      "title": "Kingdom: Two Crowns",
+      "slug": "kingdom-two-crowns",
+      "image": "https://assets.isthereanydeal.com/018d937e-f969-72ed-a245-152dad151e29/banner400.jpg?t=1797361833",
+      "steamAppId": 701160,
+      "steamReview": {
+        "score": 90,
+        "count": 33840,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/701160/"
+      }
+    },
+    {
+      "itadId": "018d937e-f88f-7026-9b08-83b6c1647207",
+      "xboxBigId": "9NXPV1T3WS34",
+      "title": "ScourgeBringer",
+      "slug": "scourgebringer",
+      "image": "https://assets.isthereanydeal.com/018d937e-f88f-7026-9b08-83b6c1647207/banner400.jpg?t=1787857528",
+      "steamAppId": 1037020,
+      "steamReview": {
+        "score": 87,
+        "count": 2674,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1037020/"
+      }
+    },
+    {
+      "itadId": "018d937e-f03f-7340-bd14-4dc1d8890684",
+      "xboxBigId": "9P5SFDNW6V13",
+      "title": "Forager",
+      "slug": "forager",
+      "image": "https://assets.isthereanydeal.com/018d937e-f03f-7340-bd14-4dc1d8890684/banner400.jpg?t=1794348308",
+      "steamAppId": 751780,
+      "steamReview": {
+        "score": 89,
+        "count": 35791,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/751780/"
+      }
+    },
+    {
+      "itadId": "018d937f-1968-71ca-a2dd-4f9fef3ce3cd",
+      "xboxBigId": "9PC06GV6FRNH",
+      "title": "Dusk",
+      "slug": "dusk",
+      "image": "https://assets.isthereanydeal.com/018d937f-1968-71ca-a2dd-4f9fef3ce3cd/banner400.jpg?t=1796894113",
+      "steamAppId": 519860,
+      "steamReview": {
+        "score": 97,
+        "count": 22284,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/519860/"
+      }
+    },
+    {
+      "itadId": "018d937f-3c6d-731a-ab43-4d3c437ab14c",
+      "xboxBigId": "9PFS8Q01C2C4",
+      "title": "Carto",
+      "slug": "carto",
+      "image": "https://assets.isthereanydeal.com/018d937f-3c6d-731a-ab43-4d3c437ab14c/banner400.jpg?t=1786133444",
+      "steamAppId": 1172450,
+      "steamReview": {
+        "score": 96,
+        "count": 7386,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1172450/"
+      }
+    },
+    {
+      "itadId": "018d937e-ffaf-736e-9842-0215c4cbf061",
+      "xboxBigId": "9P3T7HVKM6D0",
+      "title": "Kingdom Come: Deliverance",
+      "slug": "kingdom-come-deliverance",
+      "image": "https://assets.isthereanydeal.com/018d937e-ffaf-736e-9842-0215c4cbf061/banner400.jpg?t=1786996857",
+      "steamAppId": 379430,
+      "steamReview": {
+        "score": 83,
+        "count": 145903,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/379430/"
+      }
+    },
+    {
+      "itadId": "018d937f-3e00-70a8-8b99-a6e8bc510601",
+      "xboxBigId": "9N1WWRPJ12FK",
+      "title": "Chained Echoes",
+      "slug": "chained-echoes",
+      "image": "https://assets.isthereanydeal.com/018d937f-3e00-70a8-8b99-a6e8bc510601/banner400.jpg?t=1796653235",
+      "steamAppId": 1229240,
+      "steamReview": {
+        "score": 88,
+        "count": 7941,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1229240/"
+      }
+    },
+    {
+      "itadId": "018d937e-fee9-70fc-87a6-bfee20db2c73",
+      "xboxBigId": "9NCFPLWBL17F",
+      "title": "Imperator: Rome",
+      "slug": "imperator-rome",
+      "image": "https://assets.isthereanydeal.com/018d937e-fee9-70fc-87a6-bfee20db2c73/banner400.jpg?t=1787003792",
+      "steamAppId": 859580,
+      "steamReview": {
+        "score": 65,
+        "count": 19554,
+        "label": "Variadas",
+        "tone": "mixed",
+        "url": "https://store.steampowered.com/app/859580/"
+      }
+    },
+    {
+      "itadId": "018d937f-067b-70c3-901d-b3e022cfaaab",
+      "xboxBigId": "9P8JHRDVBLHB",
+      "title": "Heave Ho",
+      "slug": "heave-ho",
+      "image": "https://assets.isthereanydeal.com/018d937f-067b-70c3-901d-b3e022cfaaab/banner400.jpg?t=1789278925",
+      "steamAppId": 905340,
+      "steamReview": {
+        "score": 91,
+        "count": 2027,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/905340/"
+      }
+    },
+    {
+      "itadId": "018d937f-1031-7238-8b58-e1518ec54514",
+      "xboxBigId": "9N46K0X6TBZK",
+      "title": "Dungeon of the Endless",
+      "slug": "dungeon-of-the-endless",
+      "image": "https://assets.isthereanydeal.com/018d937f-1031-7238-8b58-e1518ec54514/banner400.jpg?t=1789484475",
+      "steamAppId": 249050,
+      "steamReview": {
+        "score": 87,
+        "count": 9447,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/249050/"
+      }
+    },
+    {
+      "itadId": "018d9745-9c32-72cb-a4db-c533ee8c4ff0",
+      "xboxBigId": "9NZPTGP2566F",
+      "title": "FMV ACTION",
+      "slug": "fmv-action",
+      "image": "https://assets.isthereanydeal.com/018d9745-9c32-72cb-a4db-c533ee8c4ff0/banner400.jpg?t=1786213309",
+      "steamAppId": null,
+      "steamReview": null
+    },
+    {
+      "itadId": "018d937f-13a4-70bf-bc7f-e9f4e24e3d98",
+      "xboxBigId": "9N8QNKN5ZKTH",
+      "title": "Pikuniku",
+      "slug": "pikuniku",
+      "image": "https://assets.isthereanydeal.com/018d937f-13a4-70bf-bc7f-e9f4e24e3d98/banner400.jpg?t=1786643415",
+      "steamAppId": 572890,
+      "steamReview": {
+        "score": 96,
+        "count": 10300,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/572890/"
+      }
+    },
+    {
+      "itadId": "018d937f-461e-723b-8834-86f3f1db41e3",
+      "xboxBigId": "9PM85QK6C13H",
+      "title": "Spelunky 2",
+      "slug": "spelunky-2",
+      "image": "https://assets.isthereanydeal.com/018d937f-461e-723b-8834-86f3f1db41e3/banner400.jpg?t=1790942112",
+      "steamAppId": 418530,
+      "steamReview": {
+        "score": 93,
+        "count": 19904,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/418530/"
+      }
+    },
+    {
+      "itadId": "018d937f-292f-715b-a9ad-ef307de46e1c",
+      "xboxBigId": "9PPLLCJNGFL7",
+      "title": "Quest Hunter",
+      "slug": "quest-hunter",
+      "image": "https://assets.isthereanydeal.com/018d937f-292f-715b-a9ad-ef307de46e1c/banner400.jpg?t=1789469428",
+      "steamAppId": 487000,
+      "steamReview": {
+        "score": 81,
+        "count": 2033,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/487000/"
+      }
+    },
+    {
+      "itadId": "018d937f-21df-70a4-a935-5b87f2e6f21b",
+      "xboxBigId": "9NBLGGH43DHL",
+      "title": "Titan Quest Anniversary Edition",
+      "slug": "titan-quest-anniversary-edition",
+      "image": "https://assets.isthereanydeal.com/018d937f-21df-70a4-a935-5b87f2e6f21b/banner400.jpg?t=1786147832",
+      "steamAppId": 475150,
+      "steamReview": {
+        "score": 91,
+        "count": 26058,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/475150/"
+      }
+    },
+    {
+      "itadId": "018d937f-11d2-70c4-9b73-0a6cf40fe771",
+      "xboxBigId": "9PNLF7RLZRVV",
+      "title": "ABZU",
+      "slug": "abzu",
+      "image": "https://assets.isthereanydeal.com/018d937f-11d2-70c4-9b73-0a6cf40fe771/banner400.jpg?t=1786136724",
+      "steamAppId": 384190,
+      "steamReview": {
+        "score": 93,
+        "count": 22136,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/384190/"
+      }
+    },
+    {
+      "itadId": "018d937f-4273-71d1-b3b0-3fa9462885ac",
+      "xboxBigId": "9N82SNQTZVMQ",
+      "title": "Cassette Beasts",
+      "slug": "cassette-beasts",
+      "image": "https://assets.isthereanydeal.com/018d937f-4273-71d1-b3b0-3fa9462885ac/banner400.jpg?t=1789548013",
+      "steamAppId": 1321440,
+      "steamReview": {
+        "score": 94,
+        "count": 9163,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1321440/"
+      }
+    },
+    {
+      "itadId": "018d937f-0e0c-70be-91d5-75e399e6b4e3",
+      "xboxBigId": "BSLX1RNXR6H7",
+      "title": "Batman: Arkham Knight",
+      "slug": "batman-arkham-knight",
+      "image": "https://assets.isthereanydeal.com/018d937f-0e0c-70be-91d5-75e399e6b4e3/banner400.jpg?t=1794613829",
+      "steamAppId": 208650,
+      "steamReview": {
+        "score": 92,
+        "count": 113657,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/208650/"
+      }
+    },
+    {
+      "itadId": "018d937f-58fd-7225-ba95-dfad5f4fb3dd",
+      "xboxBigId": "9PD5BM2Z8C4L",
+      "title": "Vampire Survivors",
+      "slug": "vampire-survivors",
+      "image": "https://assets.isthereanydeal.com/018d937f-58fd-7225-ba95-dfad5f4fb3dd/banner400.jpg?t=1797460517",
+      "steamAppId": 1794680,
+      "steamReview": {
+        "score": 98,
+        "count": 254784,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1794680/"
+      }
+    },
+    {
+      "itadId": "018d937f-462e-71db-9309-d4bdc246fa69",
+      "xboxBigId": "9NJWFF2KHL6H",
+      "title": "Ben 10: Power Trip",
+      "slug": "ben-10-power-trip",
+      "image": "https://assets.isthereanydeal.com/018d937f-462e-71db-9309-d4bdc246fa69/banner400.jpg?t=1786134442",
+      "steamAppId": 1063040,
+      "steamReview": {
+        "score": 78,
+        "count": 323,
+        "label": "Mayormente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1063040/"
+      }
+    },
+    {
+      "itadId": "018d937f-3fe2-73dd-b986-f4f78f73f2e0",
+      "xboxBigId": "9N6W0TXHV5BD",
+      "title": "Gray platformer",
+      "slug": "gray-platformer",
+      "image": "https://assets.isthereanydeal.com/018d937f-3fe2-73dd-b986-f4f78f73f2e0/banner400.jpg?t=1788811233",
+      "steamAppId": 1270870,
+      "steamReview": {
+        "score": 66,
+        "count": 21,
+        "label": "Variadas",
+        "tone": "mixed",
+        "url": "https://store.steampowered.com/app/1270870/"
+      }
+    },
+    {
+      "itadId": "018d937f-4051-7072-89b2-bc7dec11ec06",
+      "xboxBigId": "9PLF2RS7JRZL",
+      "title": "SIGNALIS",
+      "slug": "signalis",
+      "image": "https://assets.isthereanydeal.com/018d937f-4051-7072-89b2-bc7dec11ec06/banner400.jpg?t=1789635608",
+      "steamAppId": 1262350,
+      "steamReview": {
+        "score": 96,
+        "count": 31996,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1262350/"
+      }
+    },
+    {
+      "itadId": "018d937f-1593-71e7-99e1-dfb22388ebee",
+      "xboxBigId": "9MWGGC7JH35B",
+      "title": "Genesis Noir",
+      "slug": "genesis-noir",
+      "image": "https://assets.isthereanydeal.com/018d937f-1593-71e7-99e1-dfb22388ebee/banner400.jpg?t=1789960806",
+      "steamAppId": 735290,
+      "steamReview": {
+        "score": 79,
+        "count": 1729,
+        "label": "Mayormente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/735290/"
+      }
+    },
+    {
+      "itadId": "018d937f-285e-7065-a58b-23400688cc12",
+      "xboxBigId": "9MZQR8317S3B",
+      "title": "Slay the Spire",
+      "slug": "slay-the-spire",
+      "image": "https://assets.isthereanydeal.com/018d937f-285e-7065-a58b-23400688cc12/banner400.jpg?t=1786134080",
+      "steamAppId": 646570,
+      "steamReview": {
+        "score": 97,
+        "count": 194330,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/646570/"
+      }
+    },
+    {
+      "itadId": "018d937f-6bda-70b0-a3ff-5fdcffedaae9",
+      "xboxBigId": "9NLFWK4MN5XG",
+      "title": "The Safe Place",
+      "slug": "the-safe-place",
+      "image": "https://assets.isthereanydeal.com/018d937f-6bda-70b0-a3ff-5fdcffedaae9/banner400.jpg?t=1795689936",
+      "steamAppId": 1917830,
+      "steamReview": {
+        "score": 93,
+        "count": 100,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1917830/"
+      }
+    },
+    {
+      "itadId": "018d937f-4373-7329-a60c-6020a740de00",
+      "xboxBigId": "9PDXJP3805DN",
+      "title": "Metal: Hellsinger",
+      "slug": "metal-hellsinger",
+      "image": "https://assets.isthereanydeal.com/018d937f-4373-7329-a60c-6020a740de00/banner400.jpg?t=1788373819",
+      "steamAppId": 1061910,
+      "steamReview": {
+        "score": 96,
+        "count": 14087,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1061910/"
+      }
+    },
+    {
+      "itadId": "018d937f-1ac0-710a-bf0f-d7988dc1cfd2",
+      "xboxBigId": "9NB65S6LFZRT",
+      "title": "Enter the Gungeon",
+      "slug": "enter-the-gungeon",
+      "image": "https://assets.isthereanydeal.com/018d937f-1ac0-710a-bf0f-d7988dc1cfd2/banner400.jpg?t=1786658144",
+      "steamAppId": 311690,
+      "steamReview": {
+        "score": 95,
+        "count": 79894,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/311690/"
+      }
+    },
+    {
+      "itadId": "018d937e-f9b2-7041-8bee-10da4c1a60df",
+      "xboxBigId": "9P03ZQMBMV65",
+      "title": "BROFORCE",
+      "slug": "broforce",
+      "image": "https://assets.isthereanydeal.com/018d937e-f9b2-7041-8bee-10da4c1a60df/banner400.jpg?t=1786652753",
+      "steamAppId": 274190,
+      "steamReview": {
+        "score": 96,
+        "count": 49718,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/274190/"
+      }
+    },
+    {
+      "itadId": "018d937f-382b-70b6-87f3-4559cf96381a",
+      "xboxBigId": "9N7P579VZC33",
+      "title": "Atomicrops",
+      "slug": "atomicrops",
+      "image": "https://assets.isthereanydeal.com/018d937f-382b-70b6-87f3-4559cf96381a/banner400.jpg?t=1795478429",
+      "steamAppId": 757320,
+      "steamReview": {
+        "score": 92,
+        "count": 5196,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/757320/"
+      }
+    },
+    {
+      "itadId": "018d937f-4d3b-7333-8666-20f85ab1a1c3",
+      "xboxBigId": "9MXKWW4K9LP2",
+      "title": "Death's Door",
+      "slug": "deaths-door",
+      "image": "https://assets.isthereanydeal.com/018d937f-4d3b-7333-8666-20f85ab1a1c3/banner400.jpg?t=1788326134",
+      "steamAppId": 894020,
+      "steamReview": {
+        "score": 92,
+        "count": 21100,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/894020/"
+      }
+    },
+    {
+      "itadId": "018d937e-f858-7329-9ce7-73c2ab23434e",
+      "xboxBigId": "9MSMJH3C6TKR",
+      "title": "CARRION",
+      "slug": "carrion",
+      "image": "https://assets.isthereanydeal.com/018d937e-f858-7329-9ce7-73c2ab23434e/banner400.jpg?t=1794875708",
+      "steamAppId": 953490,
+      "steamReview": {
+        "score": 94,
+        "count": 34261,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/953490/"
+      }
+    },
+    {
+      "itadId": "018d937f-0f94-72b8-93db-d13dcc68a7e7",
+      "xboxBigId": "9NKRBSZXQ2HM",
+      "title": "Streets of Rogue",
+      "slug": "streets-of-rogue",
+      "image": "https://assets.isthereanydeal.com/018d937f-0f94-72b8-93db-d13dcc68a7e7/banner400.jpg?t=1786558528",
+      "steamAppId": 512900,
+      "steamReview": {
+        "score": 96,
+        "count": 17329,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/512900/"
+      }
+    },
+    {
+      "itadId": "018d937f-17c5-712d-8e53-09484db90ca5",
+      "xboxBigId": "9NMH293554QQ",
+      "title": "My Friend Pedro",
+      "slug": "my-friend-pedro",
+      "image": "https://assets.isthereanydeal.com/018d937f-17c5-712d-8e53-09484db90ca5/banner400.jpg?t=1790108121",
+      "steamAppId": 557340,
+      "steamReview": {
+        "score": 95,
+        "count": 24691,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/557340/"
+      }
+    },
+    {
+      "itadId": "018d954c-7887-714c-8eb8-808a642fcf0f",
+      "xboxBigId": "9NNFBW3NGV9K",
+      "title": "The Messenger",
+      "slug": "the-messenger",
+      "image": "https://assets.isthereanydeal.com/018d954c-7887-714c-8eb8-808a642fcf0f/banner400.jpg?t=1797012010",
+      "steamAppId": 764790,
+      "steamReview": {
+        "score": 92,
+        "count": 10883,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/764790/"
+      }
+    },
+    {
+      "itadId": "018d937f-5271-72c6-b44b-2058a39a2c6f",
+      "xboxBigId": "9NBLHDB0WLHZ",
+      "title": "Symphonia",
+      "slug": "symphonia",
+      "image": "https://assets.isthereanydeal.com/018d937f-5271-72c6-b44b-2058a39a2c6f/banner400.jpg?t=1787037051",
+      "steamAppId": 1865960,
+      "steamReview": {
+        "score": 86,
+        "count": 372,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1865960/"
+      }
+    },
+    {
+      "itadId": "018d937f-1919-732b-82d4-9af60320b548",
+      "xboxBigId": "9NBLGGH1Z6FB",
+      "title": "Ori and the Blind Forest: Definitive Edition",
+      "slug": "ori-and-the-blind-forest-definitive-edition",
+      "image": "https://assets.isthereanydeal.com/018d937f-1919-732b-82d4-9af60320b548/banner400.jpg?t=1787182238",
+      "steamAppId": 387290,
+      "steamReview": {
+        "score": 94,
+        "count": 64012,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/387290/"
+      }
+    },
+    {
+      "itadId": "018d937f-576f-724a-aaf9-1294523caa18",
+      "xboxBigId": "9PKZKS759G12",
+      "title": "Children of Morta: Complete Edition",
+      "slug": "children-of-morta-complete-edition",
+      "image": "https://assets.isthereanydeal.com/018d937f-576f-724a-aaf9-1294523caa18/banner400.jpg?t=1787160025",
+      "steamAppId": null,
+      "steamReview": null
+    },
+    {
+      "itadId": "018d937f-4366-7249-847b-417cc8cf42f9",
+      "xboxBigId": "9NF5S7MLM8XT",
+      "title": "Little Kitty, Big City",
+      "slug": "little-kitty-big-city",
+      "image": "https://assets.isthereanydeal.com/018d937f-4366-7249-847b-417cc8cf42f9/banner400.jpg?t=1791502574",
+      "steamAppId": 1177980,
+      "steamReview": {
+        "score": 96,
+        "count": 10757,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1177980/"
+      }
+    },
+    {
+      "itadId": "018d937e-fd30-70ab-baba-665d4b6c0baf",
+      "xboxBigId": "C23M2TC1ZFPJ",
+      "title": "SOMA",
+      "slug": "soma",
+      "image": "https://assets.isthereanydeal.com/018d937e-fd30-70ab-baba-665d4b6c0baf/banner400.jpg?t=1786608612",
+      "steamAppId": 282140,
+      "steamReview": {
+        "score": 95,
+        "count": 47905,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/282140/"
+      }
+    },
+    {
+      "itadId": "018d937f-6801-7344-ad8e-3e807544edcd",
+      "xboxBigId": "9P1KPD71FK1S",
+      "title": "Speedway Racing",
+      "slug": "speedway-racing",
+      "image": "https://assets.isthereanydeal.com/018d937f-6801-7344-ad8e-3e807544edcd/banner400.jpg?t=1793389224",
+      "steamAppId": 2311520,
+      "steamReview": {
+        "score": 28,
+        "count": 7,
+        "label": "Mayormente negativas",
+        "tone": "negative",
+        "url": "https://store.steampowered.com/app/2311520/"
+      }
+    },
+    {
+      "itadId": "018d937f-3c5e-724e-b30a-87b572ebb5cc",
+      "xboxBigId": "9P544PGZXC0P",
+      "title": "DJMAX RESPECT V",
+      "slug": "djmax-respect-v",
+      "image": "https://assets.isthereanydeal.com/018d937f-3c5e-724e-b30a-87b572ebb5cc/banner400.jpg?t=1796276112",
+      "steamAppId": 960170,
+      "steamReview": {
+        "score": 89,
+        "count": 30221,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/960170/"
+      }
+    },
+    {
+      "itadId": "018d937f-6ce6-72f3-8495-56d03aa0260b",
+      "xboxBigId": "9PLCDSVRG3Z9",
+      "title": "Pixel Driver",
+      "slug": "pixel-driver",
+      "image": "https://assets.isthereanydeal.com/018d937f-6ce6-72f3-8495-56d03aa0260b/banner400.jpg?t=1794964231",
+      "steamAppId": 2374040,
+      "steamReview": {
+        "score": 100,
+        "count": 10,
+        "label": "Positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/2374040/"
+      }
+    },
+    {
+      "itadId": "018d937e-f8c5-7010-a344-8bec5817cdea",
+      "xboxBigId": "9N83GKZLC8BK",
+      "title": "Machinarium",
+      "slug": "machinarium",
+      "image": "https://assets.isthereanydeal.com/018d937e-f8c5-7010-a344-8bec5817cdea/banner400.jpg?t=1791505538",
+      "steamAppId": 40700,
+      "steamReview": {
+        "score": 95,
+        "count": 18831,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/40700/"
+      }
+    },
+    {
+      "itadId": "018d937f-6638-7306-bab9-67b9907e5bf8",
+      "xboxBigId": "9N6MPG5QK2R7",
+      "title": "Dragon Fury",
+      "slug": "dragon-fury",
+      "image": "https://assets.isthereanydeal.com/018d937f-6638-7306-bab9-67b9907e5bf8/banner400.jpg?t=1787603158",
+      "steamAppId": 2020590,
+      "steamReview": {
+        "score": 60,
+        "count": 15,
+        "label": "Variadas",
+        "tone": "mixed",
+        "url": "https://store.steampowered.com/app/2020590/"
+      }
+    },
+    {
+      "itadId": "018d937f-5566-733c-bda3-b9ce23c92332",
+      "xboxBigId": "9NN8R15LFDGC",
+      "title": "Maneater Apex Edition",
+      "slug": "maneater-apex-edition",
+      "image": "https://assets.isthereanydeal.com/018d937f-5566-733c-bda3-b9ce23c92332/banner400.jpg?t=1786549513",
+      "steamAppId": null,
+      "steamReview": null
+    },
+    {
+      "itadId": "018d937f-3e2b-7281-a1d3-78b47a3797d2",
+      "xboxBigId": "9MZVSHQZ666K",
+      "title": "Kill It With Fire",
+      "slug": "kill-it-with-fire",
+      "image": "https://assets.isthereanydeal.com/018d937f-3e2b-7281-a1d3-78b47a3797d2/banner400.jpg?t=1786556749",
+      "steamAppId": 1179210,
+      "steamReview": {
+        "score": 95,
+        "count": 4112,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1179210/"
+      }
+    },
+    {
+      "itadId": "018d937f-3a69-719a-a766-acba4b54c002",
+      "xboxBigId": "9NVR4ZQKNBSB",
+      "title": "Superliminal",
+      "slug": "superliminal",
+      "image": "https://assets.isthereanydeal.com/018d937f-3a69-719a-a766-acba4b54c002/banner400.jpg?t=1787596887",
+      "steamAppId": 1049410,
+      "steamReview": {
+        "score": 94,
+        "count": 28952,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1049410/"
+      }
+    },
+    {
+      "itadId": "018d937f-47a2-7353-9fbe-ec25f387eef8",
+      "xboxBigId": "9P6PQLFP9BN0",
+      "title": "Myst",
+      "slug": "myst",
+      "image": "https://assets.isthereanydeal.com/018d937f-47a2-7353-9fbe-ec25f387eef8/banner400.jpg?t=1796069137",
+      "steamAppId": 1255560,
+      "steamReview": {
+        "score": 88,
+        "count": 2039,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1255560/"
+      }
+    },
+    {
+      "itadId": "018d937e-efd3-7007-ab3b-0948e5a57efb",
+      "xboxBigId": "9P2Z085BXSXD",
+      "title": "Sniper Elite V2 Remastered",
+      "slug": "sniper-elite-v2-remastered",
+      "image": "https://assets.isthereanydeal.com/018d937e-efd3-7007-ab3b-0948e5a57efb/banner400.jpg?t=1789076714",
+      "steamAppId": 728740,
+      "steamReview": {
+        "score": 78,
+        "count": 3535,
+        "label": "Mayormente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/728740/"
+      }
+    },
+    {
+      "itadId": "018d937f-1056-73e9-8a9a-7595ec633fe4",
+      "xboxBigId": "9NHHP2H0ZP98",
+      "title": "GRIS",
+      "slug": "gris",
+      "image": "https://assets.isthereanydeal.com/018d937f-1056-73e9-8a9a-7595ec633fe4/banner400.jpg?t=1786651261",
+      "steamAppId": 683320,
+      "steamReview": {
+        "score": 96,
+        "count": 84779,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/683320/"
+      }
+    },
+    {
+      "itadId": "018d937e-f84c-71c7-8687-85b3add80147",
+      "xboxBigId": "9P541N3KWMWD",
+      "title": "Kingdom Rush",
+      "slug": "kingdom-rush",
+      "image": "https://assets.isthereanydeal.com/018d937e-f84c-71c7-8687-85b3add80147/banner400.jpg?t=1797565517",
+      "steamAppId": 246420,
+      "steamReview": {
+        "score": 97,
+        "count": 17693,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/246420/"
+      }
+    },
+    {
+      "itadId": "018d937f-47bf-7288-95aa-b1662dc1b286",
+      "xboxBigId": "9N23WV1HGLTQ",
+      "title": "Spacelines from the Far Out",
+      "slug": "spacelines-from-the-far-out",
+      "image": "https://assets.isthereanydeal.com/018d937f-47bf-7288-95aa-b1662dc1b286/banner400.jpg?t=1790910663",
+      "steamAppId": 1412850,
+      "steamReview": {
+        "score": 76,
+        "count": 467,
+        "label": "Mayormente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1412850/"
+      }
+    },
+    {
+      "itadId": "018d937e-f089-7316-910a-0b3302bde69e",
+      "xboxBigId": "9NG4JZ7VWD5T",
+      "title": "Bloody Shooters Bundle",
+      "slug": "bloody-shooters-bundle",
+      "image": "https://assets.isthereanydeal.com/018d937e-f089-7316-910a-0b3302bde69e/banner400.jpg?t=1788327943",
+      "steamAppId": null,
+      "steamReview": null
+    },
+    {
+      "itadId": "018d937f-552d-7246-83c9-6c3651a643c5",
+      "xboxBigId": "9P7MSBMJJD5M",
+      "title": "XEL",
+      "slug": "xel",
+      "image": "https://assets.isthereanydeal.com/018d937f-552d-7246-83c9-6c3651a643c5/banner400.jpg?t=1787435438",
+      "steamAppId": 1674640,
+      "steamReview": {
+        "score": 48,
+        "count": 146,
+        "label": "Variadas",
+        "tone": "mixed",
+        "url": "https://store.steampowered.com/app/1674640/"
+      }
+    },
+    {
+      "itadId": "018d937f-2205-7190-80fa-78e781ee77c9",
+      "xboxBigId": "9P9XS9D0LBPV",
+      "title": "Embr",
+      "slug": "embr",
+      "image": "https://assets.isthereanydeal.com/018d937f-2205-7190-80fa-78e781ee77c9/banner400.jpg?t=1793440820",
+      "steamAppId": 1062830,
+      "steamReview": {
+        "score": 86,
+        "count": 1431,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1062830/"
+      }
+    },
+    {
+      "itadId": "018d937f-6b8e-701a-8b52-fc6645051dd6",
+      "xboxBigId": "9PGZ346PSLN0",
+      "title": "Cities: Skylines II",
+      "slug": "cities-skylines-ii",
+      "image": "https://assets.isthereanydeal.com/018d937f-6b8e-701a-8b52-fc6645051dd6/banner400.jpg?t=1797619227",
+      "steamAppId": 949230,
+      "steamReview": {
+        "score": 58,
+        "count": 66107,
+        "label": "Variadas",
+        "tone": "mixed",
+        "url": "https://store.steampowered.com/app/949230/"
+      }
+    },
+    {
+      "itadId": "018d937f-2817-706a-978f-55e24b1e5867",
+      "xboxBigId": "9MZRSLLWKWDV",
+      "title": "Prodeus",
+      "slug": "prodeus",
+      "image": "https://assets.isthereanydeal.com/018d937f-2817-706a-978f-55e24b1e5867/banner400.jpg?t=1789588225",
+      "steamAppId": 964800,
+      "steamReview": {
+        "score": 92,
+        "count": 5586,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/964800/"
+      }
+    },
+    {
+      "itadId": "018d937f-2a01-701d-884a-286b259dd2cb",
+      "xboxBigId": "9P4CBGC2HJG1",
+      "title": "Close to the Sun",
+      "slug": "close-to-the-sun",
+      "image": "https://assets.isthereanydeal.com/018d937f-2a01-701d-884a-286b259dd2cb/banner400.jpg?t=1797508541",
+      "steamAppId": 968870,
+      "steamReview": {
+        "score": 73,
+        "count": 900,
+        "label": "Mayormente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/968870/"
+      }
+    },
+    {
+      "itadId": "018d937f-6b1f-721d-881b-cc5702d573e0",
+      "xboxBigId": "9NTBBSCZZZFJ",
+      "title": "Soul Stalker",
+      "slug": "soul-stalker",
+      "image": "https://assets.isthereanydeal.com/018d937f-6b1f-721d-881b-cc5702d573e0/banner400.jpg?t=1788244224",
+      "steamAppId": 1714240,
+      "steamReview": {
+        "score": 77,
+        "count": 77,
+        "label": "Mayormente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1714240/"
+      }
+    },
+    {
+      "itadId": "018d937f-39eb-72cd-9c57-7529980def93",
+      "xboxBigId": "9N6SK5GZV7G3",
+      "title": "Moonlighter: Complete Edition",
+      "slug": "moonlighter-complete-edition",
+      "image": "https://assets.isthereanydeal.com/018d937f-39eb-72cd-9c57-7529980def93/banner400.jpg?t=1786297217",
+      "steamAppId": null,
+      "steamReview": null
+    },
+    {
+      "itadId": "018d937f-4d2d-7144-8fb4-b010a092e21e",
+      "xboxBigId": "9N68F8TM7TKW",
+      "title": "Thymesia",
+      "slug": "thymesia",
+      "image": "https://assets.isthereanydeal.com/018d937f-4d2d-7144-8fb4-b010a092e21e/banner400.jpg?t=1786388145",
+      "steamAppId": 1343240,
+      "steamReview": {
+        "score": 82,
+        "count": 8506,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1343240/"
+      }
+    },
+    {
+      "itadId": "018d937f-64fc-7105-acc5-52f3bf4d882e",
+      "xboxBigId": "9PP1KPM20GQP",
+      "title": "Taiko no Tatsujin: Rhythm Festival",
+      "slug": "taiko-no-tatsujin-rhythm-festival",
+      "image": "https://assets.isthereanydeal.com/018d937f-64fc-7105-acc5-52f3bf4d882e/banner400.jpg?t=1797473109",
+      "steamAppId": 2288630,
+      "steamReview": {
+        "score": 83,
+        "count": 1349,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/2288630/"
+      }
+    },
+    {
+      "itadId": "018d937f-2bb5-725e-b39e-2f9ddd2aa071",
+      "xboxBigId": "9NJ5X04M30HN",
+      "title": "Darksiders Genesis",
+      "slug": "darksiders-genesis",
+      "image": "https://assets.isthereanydeal.com/018d937f-2bb5-725e-b39e-2f9ddd2aa071/banner400.jpg?t=1788575423",
+      "steamAppId": 710920,
+      "steamReview": {
+        "score": 82,
+        "count": 10546,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/710920/"
+      }
+    },
+    {
+      "itadId": "018d937f-29f6-721a-948f-1055c7254bdf",
+      "xboxBigId": "9P1ZX74WPL68",
+      "title": "Desperados III",
+      "slug": "desperados-iii",
+      "image": "https://assets.isthereanydeal.com/018d937f-29f6-721a-948f-1055c7254bdf/banner400.jpg?t=1786146054",
+      "steamAppId": 610370,
+      "steamReview": {
+        "score": 96,
+        "count": 12022,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/610370/"
+      }
+    },
+    {
+      "itadId": "018d937f-0401-7162-a421-a8361b4e45e6",
+      "xboxBigId": "9PHT4W7WBBDQ",
+      "title": "Injustice 2",
+      "slug": "injustice-2",
+      "image": "https://assets.isthereanydeal.com/018d937f-0401-7162-a421-a8361b4e45e6/banner400.jpg?t=1793835318",
+      "steamAppId": 627270,
+      "steamReview": {
+        "score": 86,
+        "count": 17691,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/627270/"
+      }
+    },
+    {
+      "itadId": "018d9725-dfa6-7252-baf3-b79c2908148a",
+      "xboxBigId": "9MW3PSWZMPK1",
+      "title": "Tactical Force",
+      "slug": "tactical-force",
+      "image": "https://assets.isthereanydeal.com/018d9725-dfa6-7252-baf3-b79c2908148a/banner400.jpg?t=1763119554",
+      "steamAppId": 1423450,
+      "steamReview": {
+        "score": 0,
+        "count": 1,
+        "label": "Muy negativas",
+        "tone": "negative",
+        "url": "https://store.steampowered.com/app/1423450/"
+      }
+    },
+    {
+      "itadId": "018d937f-0186-717a-8898-b39f09dd8206",
+      "xboxBigId": "9NLRT31Z4RWM",
+      "title": "TUNIC",
+      "slug": "tunic",
+      "image": "https://assets.isthereanydeal.com/018d937f-0186-717a-8898-b39f09dd8206/banner400.jpg?t=1786999525",
+      "steamAppId": 553420,
+      "steamReview": {
+        "score": 91,
+        "count": 17154,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/553420/"
+      }
+    },
+    {
+      "itadId": "018d937f-1343-70f0-a3f7-3148e54c9557",
+      "xboxBigId": "9NS0KH25D76X",
+      "title": "Frostpunk",
+      "slug": "frostpunk",
+      "image": "https://assets.isthereanydeal.com/018d937f-1343-70f0-a3f7-3148e54c9557/banner400.jpg?t=1796733925",
+      "steamAppId": 323190,
+      "steamReview": {
+        "score": 92,
+        "count": 116099,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/323190/"
+      }
+    },
+    {
+      "itadId": "018d937f-4639-719d-a47e-4dfbd1ba3ed9",
+      "xboxBigId": "9MZN3SMXN824",
+      "title": "New Super Lucky's Tale",
+      "slug": "new-super-luckys-tale",
+      "image": "https://assets.isthereanydeal.com/018d937f-4639-719d-a47e-4dfbd1ba3ed9/banner400.jpg?t=1786389086",
+      "steamAppId": 1038300,
+      "steamReview": {
+        "score": 95,
+        "count": 709,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1038300/"
+      }
+    },
+    {
+      "itadId": "018d937f-426a-702a-9a18-1597aba25676",
+      "xboxBigId": "9PJR97XQXMJK",
+      "title": "Dark Light",
+      "slug": "dark-light",
+      "image": "https://assets.isthereanydeal.com/018d937f-426a-702a-9a18-1597aba25676/banner400.jpg?t=1786389630",
+      "steamAppId": 1134520,
+      "steamReview": {
+        "score": 78,
+        "count": 630,
+        "label": "Mayormente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1134520/"
+      }
+    },
+    {
+      "itadId": "018d937f-33f0-7200-80fc-87f769196c84",
+      "xboxBigId": "9P8DL6W0JBB8",
+      "title": "Hades",
+      "slug": "hades",
+      "image": "https://assets.isthereanydeal.com/018d937f-33f0-7200-80fc-87f769196c84/banner400.jpg?t=1790367026",
+      "steamAppId": 1145360,
+      "steamReview": {
+        "score": 97,
+        "count": 289214,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1145360/"
+      }
+    },
+    {
+      "itadId": "018d937f-4435-7200-95f2-93405f8ab03f",
+      "xboxBigId": "9N020KFQG301",
+      "title": "INDIKA",
+      "slug": "indika",
+      "image": "https://assets.isthereanydeal.com/018d937f-4435-7200-95f2-93405f8ab03f/banner400.jpg?t=1796733929",
+      "steamAppId": 1373960,
+      "steamReview": {
+        "score": 89,
+        "count": 7416,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1373960/"
+      }
+    },
+    {
+      "itadId": "018d937f-1cd5-7291-b6b7-afc302945dbb",
+      "xboxBigId": "9N2VDJVMFKQ9",
+      "title": "Tropico 6",
+      "slug": "tropico-6",
+      "image": "https://assets.isthereanydeal.com/018d937f-1cd5-7291-b6b7-afc302945dbb/banner400.jpg?t=1786643436",
+      "steamAppId": 492720,
+      "steamReview": {
+        "score": 87,
+        "count": 20116,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/492720/"
+      }
+    },
+    {
+      "itadId": "018d937e-ea37-73f8-b1a9-a6869e3c024d",
+      "xboxBigId": "9MTSBWPWPQVQ",
+      "title": "Starbound",
+      "slug": "starbound",
+      "image": "https://assets.isthereanydeal.com/018d937e-ea37-73f8-b1a9-a6869e3c024d/banner400.jpg?t=1788199561",
+      "steamAppId": 211820,
+      "steamReview": {
+        "score": 90,
+        "count": 87500,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/211820/"
+      }
+    },
+    {
+      "itadId": "018d937f-2682-73c4-b89c-6a9ab12320ec",
+      "xboxBigId": "9PLSCHRN5715",
+      "title": "Zombie Army 4: Dead War",
+      "slug": "zombie-army-4-dead-war",
+      "image": "https://assets.isthereanydeal.com/018d937f-2682-73c4-b89c-6a9ab12320ec/banner400.jpg?t=1786969217",
+      "steamAppId": 694280,
+      "steamReview": {
+        "score": 86,
+        "count": 10353,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/694280/"
+      }
+    },
+    {
+      "itadId": "018e179a-fa74-70ab-8512-87c5026383b6",
+      "xboxBigId": "9ND5KB936S7S",
+      "title": "From Space - Resistance Bundle",
+      "slug": "from-space-resistance-bundle",
+      "image": "https://assets.isthereanydeal.com/018e179a-fa74-70ab-8512-87c5026383b6/banner400.jpg?t=1786641920",
+      "steamAppId": null,
+      "steamReview": null
+    },
+    {
+      "itadId": "018d937f-17be-72b4-ac97-2a2712a897d9",
+      "xboxBigId": "9N527SN000V9",
+      "title": "Darkest Dungeon",
+      "slug": "darkest-dungeon",
+      "image": "https://assets.isthereanydeal.com/018d937f-17be-72b4-ac97-2a2712a897d9/banner400.jpg?t=1789200310",
+      "steamAppId": 262060,
+      "steamReview": {
+        "score": 91,
+        "count": 143204,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/262060/"
+      }
+    },
+    {
+      "itadId": "018d937e-f821-70ba-8ba1-0070aef4d688",
+      "xboxBigId": "9PLPXGK1GDQ1",
+      "title": "Darksiders III",
+      "slug": "darksiders-iii",
+      "image": "https://assets.isthereanydeal.com/018d937e-f821-70ba-8ba1-0070aef4d688/banner400.jpg?t=1786133503",
+      "steamAppId": 606280,
+      "steamReview": {
+        "score": 75,
+        "count": 12717,
+        "label": "Mayormente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/606280/"
+      }
+    },
+    {
+      "itadId": "018d937f-4052-73ad-903f-e58576dc7146",
+      "xboxBigId": "9NB6BVL3MTG4",
+      "title": "Minecraft Dungeons",
+      "slug": "minecraft-dungeons",
+      "image": "https://assets.isthereanydeal.com/018d937f-4052-73ad-903f-e58576dc7146/banner400.jpg?t=1787073918",
+      "steamAppId": 1672970,
+      "steamReview": {
+        "score": 90,
+        "count": 19042,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1672970/"
+      }
+    },
+    {
+      "itadId": "018d937f-6198-708a-a04c-ad9e29627cbd",
+      "xboxBigId": "9NM395CH685J",
+      "title": "Minecraft Legends",
+      "slug": "minecraft-legends",
+      "image": "https://assets.isthereanydeal.com/018d937f-6198-708a-a04c-ad9e29627cbd/banner400.jpg?t=1787081438",
+      "steamAppId": 1928870,
+      "steamReview": {
+        "score": 59,
+        "count": 2637,
+        "label": "Variadas",
+        "tone": "mixed",
+        "url": "https://store.steampowered.com/app/1928870/"
+      }
+    },
+    {
+      "itadId": "018d937f-380a-72e5-8720-6e50d31974c6",
+      "xboxBigId": "9PLWSGHFQ4PS",
+      "title": "Neon Abyss",
+      "slug": "neon-abyss",
+      "image": "https://assets.isthereanydeal.com/018d937f-380a-72e5-8720-6e50d31974c6/banner400.jpg?t=1791436833",
+      "steamAppId": 788100,
+      "steamReview": {
+        "score": 86,
+        "count": 19749,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/788100/"
+      }
+    },
+    {
+      "itadId": "018d937f-293b-70d6-90ad-ca456d7146b6",
+      "xboxBigId": "9PC288TN7R8K",
+      "title": "Grim Fandango Remastered",
+      "slug": "grim-fandango-remastered",
+      "image": "https://assets.isthereanydeal.com/018d937f-293b-70d6-90ad-ca456d7146b6/banner400.jpg?t=1797449145",
+      "steamAppId": 316790,
+      "steamReview": {
+        "score": 90,
+        "count": 7299,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/316790/"
+      }
+    },
+    {
+      "itadId": "018d937f-4263-733b-b061-5d194045de47",
+      "xboxBigId": "9NFSR96G6K4N",
+      "title": "The Medium",
+      "slug": "the-medium",
+      "image": "https://assets.isthereanydeal.com/018d937f-4263-733b-b061-5d194045de47/banner400.jpg?t=1788932128",
+      "steamAppId": 1293160,
+      "steamReview": {
+        "score": 88,
+        "count": 7673,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1293160/"
+      }
+    },
+    {
+      "itadId": "018d937f-0c4f-72e5-8b5d-98e06306a1da",
+      "xboxBigId": "9NG7LG421V0Q",
+      "title": "Blair Witch",
+      "slug": "blair-witch",
+      "image": "https://assets.isthereanydeal.com/018d937f-0c4f-72e5-8b5d-98e06306a1da/banner400.jpg?t=1788835249",
+      "steamAppId": 1092660,
+      "steamReview": {
+        "score": 78,
+        "count": 6684,
+        "label": "Mayormente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1092660/"
+      }
+    },
+    {
+      "itadId": "018d937f-2d32-71b9-8be8-145d7bd20ceb",
+      "xboxBigId": "9MWB2BFF0SPD",
+      "title": "Bloodstained: Ritual of the Night",
+      "slug": "bloodstained-ritual-of-the-night",
+      "image": "https://assets.isthereanydeal.com/018d937f-2d32-71b9-8be8-145d7bd20ceb/banner400.jpg?t=1793354717",
+      "steamAppId": 692850,
+      "steamReview": {
+        "score": 93,
+        "count": 29915,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/692850/"
+      }
+    },
+    {
+      "itadId": "018d937f-2954-7024-b209-e3586b6b2b4b",
+      "xboxBigId": "9NM3TNRPQXLR",
+      "title": "Scorn",
+      "slug": "scorn",
+      "image": "https://assets.isthereanydeal.com/018d937f-2954-7024-b209-e3586b6b2b4b/banner400.jpg?t=1786136231",
+      "steamAppId": 698670,
+      "steamReview": {
+        "score": 77,
+        "count": 15350,
+        "label": "Mayormente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/698670/"
+      }
+    },
+    {
+      "itadId": "018d937f-1e92-7265-8ad2-d01cdd79164b",
+      "xboxBigId": "9P59LFQSNB6R",
+      "title": "Code Vein",
+      "slug": "code-vein",
+      "image": "https://assets.isthereanydeal.com/018d937f-1e92-7265-8ad2-d01cdd79164b/banner400.jpg?t=1790292637",
+      "steamAppId": 678960,
+      "steamReview": {
+        "score": 83,
+        "count": 46743,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/678960/"
+      }
+    },
+    {
+      "itadId": "018d937f-3311-71ab-8e98-0fad79fb4c6d",
+      "xboxBigId": "9NBLSN1JP7TH",
+      "title": "My Time At Portia",
+      "slug": "my-time-at-portia",
+      "image": "https://assets.isthereanydeal.com/018d937f-3311-71ab-8e98-0fad79fb4c6d/banner400.jpg?t=1796036712",
+      "steamAppId": 666140,
+      "steamReview": {
+        "score": 91,
+        "count": 34933,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/666140/"
+      }
+    },
+    {
+      "itadId": "018d937f-1ae9-734c-ba47-bd357cf07edd",
+      "xboxBigId": "9MW9469V91LM",
+      "title": "Hollow Knight",
+      "slug": "hollow-knight",
+      "image": "https://assets.isthereanydeal.com/018d937f-1ae9-734c-ba47-bd357cf07edd/banner400.jpg?t=1796669115",
+      "steamAppId": 367520,
+      "steamReview": {
+        "score": 96,
+        "count": 514036,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/367520/"
+      }
+    },
+    {
+      "itadId": "018d937f-6ee2-70f6-940c-6212b0c16fa9",
+      "xboxBigId": "9PJB1ZRJDCBQ",
+      "title": "Jusant",
+      "slug": "jusant",
+      "image": "https://assets.isthereanydeal.com/018d937f-6ee2-70f6-940c-6212b0c16fa9/banner400.jpg?t=1786218919",
+      "steamAppId": 1977170,
+      "steamReview": {
+        "score": 93,
+        "count": 4198,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1977170/"
+      }
+    },
+    {
+      "itadId": "018d937f-7515-714c-a729-3ee2fa98effc",
+      "xboxBigId": "9P00SVGWDJCP",
+      "title": "Like a Dragon: Infinite Wealth",
+      "slug": "like-a-dragon-infinite-wealth",
+      "image": "https://assets.isthereanydeal.com/018d937f-7515-714c-a729-3ee2fa98effc/banner400.jpg?t=1797350405",
+      "steamAppId": 2072450,
+      "steamReview": {
+        "score": 90,
+        "count": 16690,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/2072450/"
+      }
+    },
+    {
+      "itadId": "018d937f-6153-7102-bbac-6fc89eb46df6",
+      "xboxBigId": "9NX6K9HN4F4K",
+      "title": "Pentiment",
+      "slug": "pentiment",
+      "image": "https://assets.isthereanydeal.com/018d937f-6153-7102-bbac-6fc89eb46df6/banner400.jpg?t=1786382810",
+      "steamAppId": 1205520,
+      "steamReview": {
+        "score": 94,
+        "count": 9560,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1205520/"
+      }
+    },
+    {
+      "itadId": "018d937f-3cc5-7116-b8e1-06ca7dd2e7ca",
+      "xboxBigId": "9N8CD0XZKLP4",
+      "title": "Ori and the Will of the Wisps",
+      "slug": "ori-and-the-will-of-the-wisps",
+      "image": "https://assets.isthereanydeal.com/018d937f-3cc5-7116-b8e1-06ca7dd2e7ca/banner400.jpg?t=1787260529",
+      "steamAppId": 1057090,
+      "steamReview": {
+        "score": 96,
+        "count": 144767,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1057090/"
+      }
+    },
+    {
+      "itadId": "018d937f-3cc5-7116-b8e1-06ca7da5e81b",
+      "xboxBigId": "9NN3HCKW5TPC",
+      "title": "Gears Tactics",
+      "slug": "gears-tactics",
+      "image": "https://assets.isthereanydeal.com/018d937f-3cc5-7116-b8e1-06ca7da5e81b/banner400.jpg?t=1786629013",
+      "steamAppId": 1184050,
+      "steamReview": {
+        "score": 74,
+        "count": 7458,
+        "label": "Mayormente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1184050/"
+      }
+    },
+    {
+      "itadId": "018d937f-3e82-70a2-9b04-0dd238c20ddb",
+      "xboxBigId": "9PJTHRNVH62H",
+      "title": "Grounded",
+      "slug": "grounded",
+      "image": "https://assets.isthereanydeal.com/018d937f-3e82-70a2-9b04-0dd238c20ddb/banner400.jpg?t=1788213352",
+      "steamAppId": 962130,
+      "steamReview": {
+        "score": 90,
+        "count": 76762,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/962130/"
+      }
+    },
+    {
+      "itadId": "018d937f-49f1-7382-8717-23de7eef2065",
+      "xboxBigId": "9NT3FGQC1DFR",
+      "title": "Narita Boy",
+      "slug": "narita-boy",
+      "image": "https://assets.isthereanydeal.com/018d937f-49f1-7382-8717-23de7eef2065/banner400.jpg?t=1786654257",
+      "steamAppId": 1069530,
+      "steamReview": {
+        "score": 79,
+        "count": 1179,
+        "label": "Mayormente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1069530/"
+      }
+    },
+    {
+      "itadId": "018d937f-5fa5-722a-b125-88031e98ca45",
+      "xboxBigId": "9N21G14CVS5L",
+      "title": "Avatar: Frontiers of Pandora",
+      "slug": "avatar-frontiers-of-pandora",
+      "image": "https://assets.isthereanydeal.com/018d937f-5fa5-722a-b125-88031e98ca45/banner400.jpg?t=1789681822",
+      "steamAppId": 2840770,
+      "steamReview": {
+        "score": 78,
+        "count": 15907,
+        "label": "Mayormente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/2840770/"
+      }
+    },
+    {
+      "itadId": "018d937e-f8c5-7010-a344-8bec566b38f4",
+      "xboxBigId": "9PNGDKFN7CVQ",
+      "title": "XIII",
+      "slug": "xiii",
+      "image": "https://assets.isthereanydeal.com/018d937e-f8c5-7010-a344-8bec566b38f4/banner400.jpg?t=1790020212",
+      "steamAppId": 1154790,
+      "steamReview": {
+        "score": 39,
+        "count": 1395,
+        "label": "Mayormente negativas",
+        "tone": "negative",
+        "url": "https://store.steampowered.com/app/1154790/"
+      }
+    },
+    {
+      "itadId": "018d937f-6449-7233-bfbc-a2e0c5c5eac3",
+      "xboxBigId": "9NSF0BGH8D86",
+      "title": "Disney Dreamlight Valley",
+      "slug": "disney-dreamlight-valley",
+      "image": "https://assets.isthereanydeal.com/018d937f-6449-7233-bfbc-a2e0c5c5eac3/banner400.jpg?t=1796829053",
+      "steamAppId": 1401590,
+      "steamReview": {
+        "score": 92,
+        "count": 22889,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1401590/"
+      }
+    },
+    {
+      "itadId": "018d937f-51f4-727c-95c0-ba550d156c86",
+      "xboxBigId": "9NTRS771L8HL",
+      "title": "Disco Elysium - The Final Cut",
+      "slug": "disco-elysium-the-final-cut",
+      "image": "https://assets.isthereanydeal.com/018d937f-51f4-727c-95c0-ba550d156c86/banner400.jpg?t=1787172032",
+      "steamAppId": 632470,
+      "steamReview": {
+        "score": 92,
+        "count": 120211,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/632470/"
+      }
+    },
+    {
+      "itadId": "018d937f-4610-7109-b250-072bf2e0d351",
+      "xboxBigId": "9P8NSTDMZ11P",
+      "title": "Inscryption",
+      "slug": "inscryption",
+      "image": "https://assets.isthereanydeal.com/018d937f-4610-7109-b250-072bf2e0d351/banner400.jpg?t=1788206126",
+      "steamAppId": 1092790,
+      "steamReview": {
+        "score": 96,
+        "count": 137439,
+        "label": "Extremadamente positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1092790/"
+      }
+    },
+    {
+      "itadId": "018d937f-1e8f-7169-8510-adf58aae32b9",
+      "xboxBigId": "9N6Z8DQXSQWH",
+      "title": "Disneyland Adventures",
+      "slug": "disneyland-adventures",
+      "image": "https://assets.isthereanydeal.com/018d937f-1e8f-7169-8510-adf58aae32b9/banner400.jpg?t=1790285417",
+      "steamAppId": 630610,
+      "steamReview": {
+        "score": 91,
+        "count": 672,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/630610/"
+      }
+    },
+    {
+      "itadId": "018d937f-6ec1-7225-ad58-cdef0a7509d2",
+      "xboxBigId": "9NQZTCHV5VHF",
+      "title": "Roguelites in space!",
+      "slug": "roguelites-in-space",
+      "image": "https://assets.isthereanydeal.com/018d937f-6ec1-7225-ad58-cdef0a7509d2/banner400.jpg?t=1786848318",
+      "steamAppId": null,
+      "steamReview": null
+    },
+    {
+      "itadId": "018d937f-17b1-73b5-afdc-a2d4eb9bd77e",
+      "xboxBigId": "9N1KQPLTR7S5",
+      "title": "Solasta: Crown of the Magister",
+      "slug": "solasta-crown-of-the-magister",
+      "image": "https://assets.isthereanydeal.com/018d937f-17b1-73b5-afdc-a2d4eb9bd77e/banner400.jpg?t=1788879614",
+      "steamAppId": 1096530,
+      "steamReview": {
+        "score": 86,
+        "count": 20132,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1096530/"
+      }
+    },
+    {
+      "itadId": "018d937f-4a25-71a2-bc07-96c493eb74cb",
+      "xboxBigId": "9NWNQC8H80RV",
+      "title": "Loop Hero",
+      "slug": "loop-hero",
+      "image": "https://assets.isthereanydeal.com/018d937f-4a25-71a2-bc07-96c493eb74cb/banner400.jpg?t=1790540714",
+      "steamAppId": 1282730,
+      "steamReview": {
+        "score": 92,
+        "count": 33985,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1282730/"
+      }
+    },
+    {
+      "itadId": "018d937f-45e3-71f3-a601-197376d991f7",
+      "xboxBigId": "9N7GCF5SGCXC",
+      "title": "Battletoads",
+      "slug": "battletoads",
+      "image": "https://assets.isthereanydeal.com/018d937f-45e3-71f3-a601-197376d991f7/banner400.jpg?t=1790883929",
+      "steamAppId": 1244950,
+      "steamReview": {
+        "score": 68,
+        "count": 2130,
+        "label": "Variadas",
+        "tone": "mixed",
+        "url": "https://store.steampowered.com/app/1244950/"
+      }
+    },
+    {
+      "itadId": "018d937f-5efe-705e-9322-b185af31f2b0",
+      "xboxBigId": "9PKG0KPLKRQT",
+      "title": "Hello Neighbor 2 - Deluxe Edition",
+      "slug": "hello-neighbor-2-deluxe-edition",
+      "image": "https://assets.isthereanydeal.com/018d937f-5efe-705e-9322-b185af31f2b0/banner400.png?t=1731074712",
+      "steamAppId": 1321680,
+      "steamReview": {
+        "score": 82,
+        "count": 4667,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1321680/"
+      }
+    },
+    {
+      "itadId": "018d937f-3827-71fe-8758-0d0dff13c065",
+      "xboxBigId": "9P7SL78VHVMF",
+      "title": "Ni no Kuni Wrath of the White Witch™ Remastered",
+      "slug": "ni-no-kuni-wrath-of-the-white-witch-remastered",
+      "image": "https://assets.isthereanydeal.com/018d937f-3827-71fe-8758-0d0dff13c065/banner400.jpg?t=1789433143",
+      "steamAppId": 798460,
+      "steamReview": {
+        "score": 83,
+        "count": 4083,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/798460/"
+      }
+    },
+    {
+      "itadId": "018d937f-5e12-730c-aadd-28c065a32944",
+      "xboxBigId": "9PC65MVQHLGC",
+      "title": "Sniper Elite 5 Deluxe Edition",
+      "slug": "sniper-elite-5-deluxe-edition",
+      "image": "https://assets.isthereanydeal.com/018d937f-5e12-730c-aadd-28c065a32944/banner400.jpg?t=1784601615",
+      "steamAppId": 1029690,
+      "steamReview": {
+        "score": 83,
+        "count": 25932,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/1029690/"
+      }
+    },
+    {
+      "itadId": "018d937f-4efd-73c9-a11b-69f873c2a3e2",
+      "xboxBigId": "9PLK75782446",
+      "title": "From Space",
+      "slug": "from-space",
+      "image": "https://assets.isthereanydeal.com/018d937f-4efd-73c9-a11b-69f873c2a3e2/banner400.jpg?t=1797499533",
+      "steamAppId": 1502190,
+      "steamReview": {
+        "score": 67,
+        "count": 1434,
+        "label": "Variadas",
+        "tone": "mixed",
+        "url": "https://store.steampowered.com/app/1502190/"
+      }
+    },
+    {
+      "itadId": "018d937e-f969-72ed-a245-152daff6edb7",
+      "xboxBigId": "9NBLGGH43KZB",
+      "title": "ASTRONEER",
+      "slug": "astroneer",
+      "image": "https://assets.isthereanydeal.com/018d937e-f969-72ed-a245-152daff6edb7/banner400.jpg?t=1797447053",
+      "steamAppId": 361420,
+      "steamReview": {
+        "score": 91,
+        "count": 120380,
+        "label": "Muy positivas",
+        "tone": "positive",
+        "url": "https://store.steampowered.com/app/361420/"
+      }
+    },
+    {
+      "itadId": "018d937f-5fa8-73df-8e9e-9b19b8b8333f",
+      "xboxBigId": "BT3611GR00CQ",
+      "title": "Gotham Knights",
+      "slug": "gotham-knights",
+      "image": "https://assets.isthereanydeal.com/018d937f-5fa8-73df-8e9e-9b19b8b8333f/banner400.jpg?t=1793899213",
+      "steamAppId": 1496790,
+      "steamReview": {
+        "score": 68,
+        "count": 15904,
+        "label": "Variadas",
+        "tone": "mixed",
+        "url": "https://store.steampowered.com/app/1496790/"
+      }
+    }
+  ]
+}

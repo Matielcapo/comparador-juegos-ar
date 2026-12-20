@@ -45,6 +45,7 @@ const state = {
   sortBy: 'relevance',
   mode: 'demo', // 'demo' | 'live' | 'descuentazos'
   descuentazosMinPct: 90,
+  descuentazosFilter: '',
   liveMeta: null,
   rawGames: [...DEMO_GAMES],
   epicFree: { current: [], upcoming: [] },
@@ -81,6 +82,7 @@ const els = {
   epicFreeBar: document.getElementById('epicFreeBar'),
   descuentazosBanner: document.getElementById('descuentazosBanner'),
   descuentazosCountBadge: document.getElementById('descuentazosCountBadge'),
+  descuentazosFilterInput: document.getElementById('descuentazosFilterInput'),
   closeDescuentazosBtn: document.getElementById('closeDescuentazosBtn'),
   statusBox: document.getElementById('statusBox'),
   resultsGrid: document.getElementById('resultsGrid'),
@@ -467,6 +469,10 @@ function getFilteredAndSortedComparisons() {
 
   if (state.mode === 'descuentazos') {
     list = list.filter((c) => c.xboxVsSteamPct >= state.descuentazosMinPct - 0.4);
+    const filterQ = state.descuentazosFilter.trim().toLowerCase();
+    if (filterQ) {
+      list = list.filter((c) => (c.game.title || '').toLowerCase().includes(filterQ));
+    }
   }
 
   if (state.sortBy === 'cheapest') {
@@ -735,9 +741,12 @@ function renderResults() {
 
   if (comparisons.length === 0) {
     els.resultsGrid.innerHTML = '';
+    const filterQ = state.descuentazosFilter.trim();
     showStatus(
       isDescMode
-        ? `No hay juegos con ${state.descuentazosMinPct}%+ de diferencia en este momento. Probá el filtro 80%+ más barato.`
+        ? filterQ
+          ? `No hay juegos en Descuentazos que coincidan con "${filterQ}".`
+          : `No hay juegos con ${state.descuentazosMinPct}%+ de diferencia en este momento. Probá el filtro 80%+ más barato.`
         : 'No se encontraron juegos con precios disponibles para ese título.'
     );
     return;
@@ -1093,7 +1102,7 @@ async function loadDescuentazos({ minPct = state.descuentazosMinPct, syncUrl = t
     els.openDescuentazosBtn.classList.add('active');
   }
 
-  const cacheKey = '__descuentazos_80__';
+  const cacheKey = '__descuentazos_full_v2__';
   const cachedSession = getSessionCachedSearch(cacheKey);
   if (cachedSession && Array.isArray(cachedSession.games)) {
     state.rawGames = cachedSession.games;
@@ -1125,6 +1134,10 @@ async function loadDescuentazos({ minPct = state.descuentazosMinPct, syncUrl = t
 async function runLiveSearch(query, { syncUrl = true } = {}) {
   const trimmed = query.trim();
   state.query = trimmed;
+  state.descuentazosFilter = '';
+  if (els.descuentazosFilterInput) {
+    els.descuentazosFilterInput.value = '';
+  }
   if (syncUrl) {
     syncUrlQuery(trimmed);
   }
@@ -1564,6 +1577,13 @@ function bindEvents() {
       if (!chip) return;
       const nextMin = Number(chip.dataset.minPct) || 90;
       state.descuentazosMinPct = nextMin;
+      renderResults();
+    });
+  }
+
+  if (els.descuentazosFilterInput) {
+    els.descuentazosFilterInput.addEventListener('input', () => {
+      state.descuentazosFilter = els.descuentazosFilterInput.value;
       renderResults();
     });
   }

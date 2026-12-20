@@ -1950,3 +1950,28 @@ a {
   font-size: 0.76rem;
   font-weight: 700;
 }
+
+.compact-filter-input {
+  width: 215px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  background: var(--bg-card-inner);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+}
+
+.compact-filter-input::placeholder {
+  color: var(--text-dim);
+}
+
+.compact-filter-input:focus {
+  outline: none;
+  border-color: var(--green);
+}
+
+@media (max-width: 720px) {
+  .compact-filter-input {
+    width: 100%;
+  }
+}

@@ -165,28 +165,80 @@ export async function searchGames(apiKey, query, limit = 12) {
 }
 
 export async function fetchBatchPrices(apiKey, ids) {
-  if (!Array.isArray(ids) || ids.length === 0) return [];
+  const uniqueIds = [...new Set((ids || []).filter(Boolean))];
+  if (uniqueIds.length === 0) return [];
   const shopsParam = `${TARGET_SHOPS.steam},${TARGET_SHOPS.epic},${TARGET_SHOPS.xbox}`;
   const pricesUrl = `${ITAD_BASE}/games/prices/v3?key=${encodeURIComponent(apiKey)}&country=AR&shops=${shopsParam}&deals=false&vouchers=true`;
 
-  const res = await fetchJsonWithTimeout(
-    pricesUrl,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(ids)
-    },
-    12000
-  );
-
-  if (!res.ok || !Array.isArray(res.json)) {
-    const err = new Error(res.json?.message || `Error al consultar precios ITAD (HTTP ${res.status})`);
-    err.code = 'ITAD_PRICES_ERROR';
-    err.status = res.status || 502;
-    throw err;
+  const chunks = [];
+  for (let i = 0; i < uniqueIds.length; i += 180) {
+    chunks.push(uniqueIds.slice(i, i + 180));
   }
 
-  return res.json;
+  const chunkResults = await Promise.all(
+    chunks.map(async (chunk) => {
+      const res = await fetchJsonWithTimeout(
+        pricesUrl,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(chunk)
+        },
+        15000
+      );
+
+      if (!res.ok || !Array.isArray(res.json)) {
+        const err = new Error(res.json?.message || `Error al consultar precios ITAD (HTTP ${res.status})`);
+        err.code = 'ITAD_PRICES_ERROR';
+        err.status = res.status || 502;
+        throw err;
+      }
+
+      return res.json;
+    })
+  );
+
+  return chunkResults.flat();
+}
+
+export async function lookupItadIdsByTitles(titles, concurrency = 6) {
+  const uniqueTitles = [...new Set((titles || []).map((t) => String(t || '').trim()).filter(Boolean))];
+  if (uniqueTitles.length === 0) return {};
+
+  const chunks = [];
+  for (let i = 0; i < uniqueTitles.length; i += 150) {
+    chunks.push(uniqueTitles.slice(i, i + 150));
+  }
+
+  const merged = {};
+  const url = `${ITAD_BASE}/lookup/id/title/v1`;
+  let idx = 0;
+
+  async function worker() {
+    while (idx < chunks.length) {
+      const chunk = chunks[idx++];
+      try {
+        const res = await fetchJsonWithTimeout(
+          url,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(chunk)
+          },
+          12000
+        );
+        if (res.ok && res.json && typeof res.json === 'object') {
+          Object.assign(merged, res.json);
+        }
+      } catch {
+        // skip failed chunk
+      }
+    }
+  }
+
+  const workers = Array.from({ length: Math.min(concurrency, chunks.length) }, () => worker());
+  await Promise.all(workers);
+  return merged;
 }
 
 export async function lookupGameBySteamAppId(apiKey, appId) {

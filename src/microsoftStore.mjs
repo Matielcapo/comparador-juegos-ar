@@ -5,7 +5,7 @@ const STOREEDGE_SEARCH_URL = 'https://storeedgefd.dsx.mp.microsoft.com/v9.0/sear
 const DISPLAY_CATALOG_URL = 'https://displaycatalog.mp.microsoft.com/v7.0/products';
 
 const searchCache = new TtlCache({ defaultTtlMs: 10 * 60 * 1000, maxSize: 150 });
-const productCache = new TtlCache({ defaultTtlMs: 10 * 60 * 1000, maxSize: 300 });
+const productCache = new TtlCache({ defaultTtlMs: 10 * 60 * 1000, maxSize: 2500 });
 const bundleSummaryCache = new TtlCache({ defaultTtlMs: 30 * 60 * 1000, maxSize: 500 });
 const relatedBundleCache = new TtlCache({ defaultTtlMs: 15 * 60 * 1000, maxSize: 400 });
 const urlVerifyCache = new TtlCache({ defaultTtlMs: 24 * 60 * 60 * 1000, maxSize: 1000 });
@@ -391,7 +391,7 @@ export function parseDisplayCatalogProduct(
   };
 }
 
-export async function fetchProductsByBigIds(bigIds) {
+export async function fetchProductsByBigIds(bigIds, concurrency = 6) {
   const uniqueIds = [...new Set((bigIds || []).map((id) => String(id).trim().toUpperCase()).filter(Boolean))];
   if (uniqueIds.length === 0) return [];
 
@@ -413,31 +413,40 @@ export async function fetchProductsByBigIds(bigIds) {
       chunks.push(missing.slice(i, i + 20));
     }
 
-    await Promise.all(
-      chunks.map(async (chunk) => {
+    let idx = 0;
+    async function worker() {
+      while (idx < chunks.length) {
+        const chunk = chunks[idx++];
         const url = `${DISPLAY_CATALOG_URL}?bigIds=${encodeURIComponent(chunk.join(','))}&market=AR&languages=es-ar`;
-        const res = await fetchJsonWithTimeout(url, {}, 10000);
-        if (res.ok && Array.isArray(res.json?.Products)) {
-          const seen = new Set();
-          for (const rawProd of res.json.Products) {
-            const parsed = parseDisplayCatalogProduct(rawProd);
-            const id = rawProd?.ProductId?.toUpperCase();
-            if (id) seen.add(id);
-            if (parsed) {
-              productCache.set(parsed.productId, parsed);
-              resolvedMap.set(parsed.productId, parsed);
-            } else if (id) {
-              productCache.set(id, null);
+        try {
+          const res = await fetchJsonWithTimeout(url, {}, 10000);
+          if (res.ok && Array.isArray(res.json?.Products)) {
+            const seen = new Set();
+            for (const rawProd of res.json.Products) {
+              const parsed = parseDisplayCatalogProduct(rawProd);
+              const id = rawProd?.ProductId?.toUpperCase();
+              if (id) seen.add(id);
+              if (parsed) {
+                productCache.set(parsed.productId, parsed);
+                resolvedMap.set(parsed.productId, parsed);
+              } else if (id) {
+                productCache.set(id, null);
+              }
+            }
+            for (const id of chunk) {
+              if (!seen.has(id)) {
+                productCache.set(id, null);
+              }
             }
           }
-          for (const id of chunk) {
-            if (!seen.has(id)) {
-              productCache.set(id, null);
-            }
-          }
+        } catch {
+          // ignore failed chunk
         }
-      })
-    );
+      }
+    }
+
+    const workers = Array.from({ length: Math.min(concurrency, chunks.length) }, () => worker());
+    await Promise.all(workers);
   }
 
   return uniqueIds.map((id) => resolvedMap.get(id)).filter(Boolean);

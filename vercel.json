@@ -15,7 +15,7 @@
   ],
   "functions": {
     "server.mjs": {
-      "includeFiles": "{public/**,data/xbox-bundles-ar.json}",
+      "includeFiles": "{public/**,data/**}",
       "maxDuration": 30
     }
   }

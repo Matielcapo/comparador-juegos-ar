@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import { TtlCache } from './cache.mjs';
 import { getDolares, getLastKnownRates } from './dolarClient.mjs';
 import {
@@ -13,7 +14,25 @@ import { fetchProductsByBigIds, toXboxDealObject } from './microsoftStore.mjs';
 import { redisGetJson, redisSetJson } from './redisStore.mjs';
 
 const descuentazosPoolCache = new TtlCache({ defaultTtlMs: 30 * 60 * 1000, maxSize: 4 });
-const REDIS_POOL_KEY = 'descuentazos:pool:v1';
+const REDIS_POOL_KEY = 'descuentazos:pool:v2';
+const CANDIDATES_FILE_URL = new URL('../data/descuentazos-candidates-ar.json', import.meta.url);
+
+let cachedCandidateIndex = null;
+
+function loadCandidateIndex() {
+  if (cachedCandidateIndex) return cachedCandidateIndex;
+  try {
+    const raw = fs.readFileSync(CANDIDATES_FILE_URL, 'utf8');
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed?.candidates) && parsed.candidates.length > 0) {
+      cachedCandidateIndex = parsed.candidates;
+      return cachedCandidateIndex;
+    }
+  } catch {
+    // fallback to built-in seed list
+  }
+  return [];
+}
 
 export const DESCUENTAZO_CANDIDATES = [
   { title: 'Cuphead', steamAppId: 268910, xboxBigId: '9NJRX71M5X9P' },
@@ -99,45 +118,91 @@ export function filterAndSortDescuentazos(
 }
 
 async function buildLiveDescuentazosPool(apiKey) {
-  const bigIds = DESCUENTAZO_CANDIDATES.map((c) => c.xboxBigId);
-  const appIds = DESCUENTAZO_CANDIDATES.map((c) => c.steamAppId);
+  const harvested = loadCandidateIndex();
+  const candidates = [];
+  const seenBigIds = new Set();
 
-  const [msProducts, itadLookupMap, itadFxRes, dolaresRes] = await Promise.all([
-    fetchProductsByBigIds(bigIds),
-    lookupItadIdsBySteamAppIds(apiKey, appIds),
+  for (const item of harvested) {
+    if (!item?.itadId || !item?.xboxBigId) continue;
+    const bid = String(item.xboxBigId).toUpperCase();
+    if (seenBigIds.has(bid)) continue;
+    seenBigIds.add(bid);
+    candidates.push({ ...item, xboxBigId: bid });
+  }
+
+  // Fallback safety: include any built-in seed not already present in harvested index
+  const missingSeeds = [];
+  for (const seed of DESCUENTAZO_CANDIDATES) {
+    const bid = String(seed.xboxBigId).toUpperCase();
+    if (!seenBigIds.has(bid)) {
+      seenBigIds.add(bid);
+      missingSeeds.push({ ...seed, xboxBigId: bid });
+    }
+  }
+
+  const allBigIds = [
+    ...candidates.map((c) => c.xboxBigId),
+    ...missingSeeds.map((c) => c.xboxBigId)
+  ];
+  const knownItadIds = candidates.map((c) => c.itadId);
+
+  const [msProducts, knownPricesList, missingSeedLookup, itadFxRes, dolaresRes] = await Promise.all([
+    fetchProductsByBigIds(allBigIds, 8),
+    knownItadIds.length > 0 ? fetchBatchPrices(apiKey, knownItadIds) : Promise.resolve([]),
+    missingSeeds.length > 0
+      ? lookupItadIdsBySteamAppIds(
+          apiKey,
+          missingSeeds.map((c) => c.steamAppId)
+        )
+      : Promise.resolve({}),
     getItadUsdToArsRate(apiKey, getLastKnownRates()).catch(() => 1621),
     getDolares().catch(() => ({ rates: getLastKnownRates() }))
   ]);
 
   const msByBigId = new Map(msProducts.map((p) => [p.productId.toUpperCase(), p]));
-  const itadIds = [];
-  const candidateByItadId = new Map();
-
-  for (const cand of DESCUENTAZO_CANDIDATES) {
-    const itadId = itadLookupMap[`app/${cand.steamAppId}`];
-    if (!itadId) continue;
-    itadIds.push(itadId);
-    candidateByItadId.set(itadId, cand);
-  }
-
-  const [pricesList, infoMap] = await Promise.all([
-    itadIds.length > 0 ? fetchBatchPrices(apiKey, itadIds) : Promise.resolve([]),
-    itadIds.length > 0 ? fetchGamesInfoBatch(apiKey, itadIds, 8) : Promise.resolve(new Map())
-  ]);
-
   const priceMap = new Map();
-  for (const entry of pricesList) {
+  for (const entry of knownPricesList) {
     if (entry?.id) priceMap.set(entry.id, entry);
   }
 
+  // Resolve any fallback seeds that weren't in the harvested index
+  const extraInfoMap = new Map();
+  if (missingSeeds.length > 0) {
+    const extraItadIds = [];
+    for (const seed of missingSeeds) {
+      const itadId = missingSeedLookup[`app/${seed.steamAppId}`];
+      if (itadId) {
+        seed.itadId = itadId;
+        extraItadIds.push(itadId);
+        candidates.push(seed);
+      }
+    }
+    if (extraItadIds.length > 0) {
+      const [extraPrices, fetchedInfoMap] = await Promise.all([
+        fetchBatchPrices(apiKey, extraItadIds),
+        fetchGamesInfoBatch(apiKey, extraItadIds, 8)
+      ]);
+      for (const entry of extraPrices) {
+        if (entry?.id) priceMap.set(entry.id, entry);
+      }
+      for (const [k, v] of fetchedInfoMap.entries()) {
+        extraInfoMap.set(k, v);
+      }
+    }
+  }
+
   const pool = [];
-  for (const itadId of itadIds) {
-    const cand = candidateByItadId.get(itadId);
-    const msProd = msByBigId.get(cand.xboxBigId.toUpperCase());
+  const seenItadIds = new Set();
+
+  for (const cand of candidates) {
+    const itadId = cand.itadId;
+    if (!itadId || seenItadIds.has(itadId)) continue;
+
+    const msProd = msByBigId.get(cand.xboxBigId);
     if (!msProd || msProd.price?.currency !== 'ARS' || !(msProd.price.amount > 0)) continue;
 
     const priceData = priceMap.get(itadId);
-    const info = infoMap.get(itadId);
+    const info = extraInfoMap.get(itadId);
     const stores = { steam: null, epic: null, xbox: toXboxDealObject(msProd) };
 
     for (const rawDeal of priceData?.deals || []) {
@@ -155,7 +220,10 @@ async function buildLiveDescuentazosPool(apiKey) {
       continue;
     }
 
+    seenItadIds.add(itadId);
+
     const image =
+      cand.image ||
       info?.assets?.banner400 ||
       info?.assets?.banner300 ||
       info?.assets?.boxart ||
@@ -165,12 +233,12 @@ async function buildLiveDescuentazosPool(apiKey) {
 
     pool.push({
       id: itadId,
-      slug: info?.slug || '',
-      title: info?.title || cand.title,
+      slug: cand.slug || info?.slug || '',
+      title: cand.title || info?.title || msProd.title,
       type: 'game',
       image,
-      steamAppId: info?.appid || cand.steamAppId,
-      steamReview: info?.steamReview || null,
+      steamAppId: cand.steamAppId ?? info?.appid ?? null,
+      steamReview: cand.steamReview ?? info?.steamReview ?? null,
       historyLow: normalizeHistoryLow(priceData?.historyLow, itadFxRes),
       xboxBundles: [],
       stores
