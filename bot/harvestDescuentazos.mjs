@@ -17,6 +17,7 @@ import {
   cleanTitleForCrossSearch,
   normalizeGameTitle,
   matchXboxProductToGame,
+  areStoreOrgsCompatible,
   isSoundtrackTitle,
   verifyXboxStoreUrl
 } from '../src/microsoftStore.mjs';
@@ -409,14 +410,30 @@ async function main() {
     if (!steamDeal) continue;
 
     const canonicalTitle = info?.title || seed?.title || msProd.title;
-    if (!isSeed) {
-      if (info?.type === 'dlc') continue;
-      if (isSoundtrackTitle(canonicalTitle)) continue;
 
-      const strictMatched = matchXboxProductToGame(canonicalTitle, [msProd], { paidElsewhere: true });
-      const exactNorm = normalizeGameTitle(canonicalTitle) === normalizeGameTitle(msProd.title);
-      if (!strictMatched && !exactNorm) continue;
+    // Enforce strict single-game + Steam AppID + title + Developer/Publisher matching for ALL candidates
+    if (info?.type !== 'game') continue;
+    const steamAppId = Number(info?.appid);
+    if (!Number.isInteger(steamAppId) || steamAppId <= 0) continue;
+    if (
+      msProd.isAddon ||
+      msProd.isCosmeticOrAddon ||
+      isSoundtrackTitle(canonicalTitle) ||
+      isSoundtrackTitle(msProd.title)
+    ) {
+      continue;
     }
+
+    const expectedOrgs = [...(info?.developers || []), ...(info?.publishers || [])];
+    if (!areStoreOrgsCompatible([msProd.developerName, msProd.publisherName], expectedOrgs)) {
+      continue;
+    }
+
+    const strictMatched = matchXboxProductToGame(canonicalTitle, [msProd], {
+      paidElsewhere: true,
+      expectedOrgs
+    });
+    if (!strictMatched) continue;
 
     const currentPct = computeXboxSavingsVsSteamPct(
       steamDeal.price.amount,
@@ -444,7 +461,7 @@ async function main() {
       title: canonicalTitle,
       slug: info?.slug || '',
       image,
-      steamAppId: info?.appid || seed?.steamAppId || null,
+      steamAppId,
       steamReview: info?.steamReview || null,
       _xboxUrl: msProd.url,
       _isSeed: isSeed,

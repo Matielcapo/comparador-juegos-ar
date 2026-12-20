@@ -284,6 +284,12 @@ export async function fetchGameInfo(apiKey, gameId) {
             url: steamRevRaw.url || null
           }
         : null;
+      const developers = Array.isArray(res.json.developers)
+        ? res.json.developers.map((d) => d?.name).filter(Boolean)
+        : [];
+      const publishers = Array.isArray(res.json.publishers)
+        ? res.json.publishers.map((p) => p?.name).filter(Boolean)
+        : [];
       return {
         id: res.json.id || gameId,
         title: res.json.title || null,
@@ -291,6 +297,8 @@ export async function fetchGameInfo(apiKey, gameId) {
         type: res.json.type || 'game',
         assets: res.json.assets || null,
         appid: res.json.appid || null,
+        developers,
+        publishers,
         steamReview: steamReview?.score !== undefined ? steamReview : null
       };
     } catch {

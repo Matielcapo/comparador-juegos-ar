@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -67,4 +68,18 @@ test('DESCUENTAZO_CANDIDATES contains valid Steam AppIDs and 12-char Xbox BigIDs
     assert.ok(Number.isInteger(c.steamAppId) && c.steamAppId > 0);
     assert.match(c.xboxBigId, /^[9BC][A-Z0-9]{11}$/);
   }
+});
+
+test('descuentazos-candidates-ar.json contains only verified single-game Steam AppID matches without known collisions', () => {
+  const fileUrl = new URL('../data/descuentazos-candidates-ar.json', import.meta.url);
+  const raw = JSON.parse(fs.readFileSync(fileUrl, 'utf8'));
+  assert.ok(Array.isArray(raw.candidates) && raw.candidates.length >= 100);
+  const bigIds = new Set();
+  for (const c of raw.candidates) {
+    assert.ok(Number.isInteger(c.steamAppId) && c.steamAppId > 0, `Missing steamAppId for ${c.title} (${c.xboxBigId})`);
+    assert.match(c.xboxBigId, /^[9BC][A-Z0-9]{11}$/);
+    bigIds.add(c.xboxBigId);
+  }
+  assert.equal(bigIds.has('9NH2G951XVDP'), false, 'Narrative Adventure package collision must be excluded');
+  assert.equal(bigIds.has('9MW3PSWZMPK1'), false, 'Tactical Force unrelated studio collision must be excluded');
 });

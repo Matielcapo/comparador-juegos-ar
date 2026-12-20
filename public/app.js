@@ -1102,7 +1102,7 @@ async function loadDescuentazos({ minPct = state.descuentazosMinPct, syncUrl = t
     els.openDescuentazosBtn.classList.add('active');
   }
 
-  const cacheKey = '__descuentazos_full_v2__';
+  const cacheKey = '__descuentazos_full_v3__';
   const cachedSession = getSessionCachedSearch(cacheKey);
   if (cachedSession && Array.isArray(cachedSession.games)) {
     state.rawGames = cachedSession.games;

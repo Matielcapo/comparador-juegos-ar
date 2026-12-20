@@ -14,7 +14,7 @@ import { fetchProductsByBigIds, toXboxDealObject } from './microsoftStore.mjs';
 import { redisGetJson, redisSetJson } from './redisStore.mjs';
 
 const descuentazosPoolCache = new TtlCache({ defaultTtlMs: 30 * 60 * 1000, maxSize: 4 });
-const REDIS_POOL_KEY = 'descuentazos:pool:v2';
+const REDIS_POOL_KEY = 'descuentazos:pool:v3';
 const CANDIDATES_FILE_URL = new URL('../data/descuentazos-candidates-ar.json', import.meta.url);
 
 let cachedCandidateIndex = null;
@@ -60,7 +60,7 @@ export const DESCUENTAZO_CANDIDATES = [
   { title: 'SOMA', steamAppId: 282140, xboxBigId: 'C23M2TC1ZFPJ' },
   { title: 'Frostpunk', steamAppId: 323190, xboxBigId: '9NS0KH25D76X' },
   { title: 'Superliminal', steamAppId: 1049410, xboxBigId: '9NVR4ZQKNBSB' },
-  { title: 'Darkest Dungeon', steamAppId: 262060, xboxBigId: '9N527SN000V9' },
+  { title: 'Darkest Dungeon', steamAppId: 262060, xboxBigId: '9PKXZHKXNH8C' },
   { title: 'Ori and the Blind Forest: Definitive Edition', steamAppId: 387290, xboxBigId: '9NBLGGH1Z6FB' },
   { title: 'SIGNALIS', steamAppId: 1262350, xboxBigId: '9PLF2RS7JRZL' },
   { title: 'Neon Abyss', steamAppId: 788100, xboxBigId: '9PLWSGHFQ4PS' },
@@ -124,6 +124,7 @@ async function buildLiveDescuentazosPool(apiKey) {
 
   for (const item of harvested) {
     if (!item?.itadId || !item?.xboxBigId) continue;
+    if (!(Number(item.steamAppId) > 0)) continue;
     const bid = String(item.xboxBigId).toUpperCase();
     if (seenBigIds.has(bid)) continue;
     seenBigIds.add(bid);

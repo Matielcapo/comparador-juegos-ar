@@ -238,7 +238,21 @@ async function runComparePipeline({ apiKey, query, limit, includeDlc }) {
   ).filter((g) => !isSoundtrackTitle(g.title));
 
   const ids = candidates.map((g) => g.id).filter(Boolean);
-  const pricesList = ids.length > 0 ? await fetchBatchPrices(apiKey, ids) : [];
+  const [pricesList, infoMap] =
+    ids.length > 0
+      ? await Promise.all([
+          fetchBatchPrices(apiKey, ids),
+          fetchGamesInfoBatch(apiKey, ids, 6)
+        ])
+      : [[], new Map()];
+
+  const effectiveCandidates =
+    includeDlc || explicitSteamGame
+      ? candidates
+      : candidates.filter((g) => {
+          const infoType = infoMap.get(g.id)?.type;
+          return !infoType || infoType === 'game';
+        });
 
   const priceMap = new Map();
   for (const entry of pricesList) {
@@ -250,8 +264,9 @@ async function runComparePipeline({ apiKey, query, limit, includeDlc }) {
   const graphBundles = await fetchRelatedBundlesForProducts(msProducts);
   const combinedBundlePool = [...graphBundles, ...msProducts, ...savedSnapshotItems];
 
-  const games = candidates.map((game) => {
+  const games = effectiveCandidates.map((game) => {
     const priceData = priceMap.get(game.id);
+    const info = infoMap.get(game.id);
     const stores = { steam: null, epic: null, xbox: null };
 
     for (const rawDeal of priceData?.deals || []) {
@@ -272,9 +287,13 @@ async function runComparePipeline({ apiKey, query, limit, includeDlc }) {
     const paidElsewhere = Boolean(
       (stores.steam?.price?.amount > 0) || (stores.epic?.price?.amount > 0)
     );
+    const expectedOrgs = info
+      ? [...(info.developers || []), ...(info.publishers || [])]
+      : null;
     const msMatch = matchXboxProductToGame(game.title, msProducts, {
       includeDlc,
-      paidElsewhere
+      paidElsewhere,
+      expectedOrgs
     });
     if (msMatch) {
       usedMsIds.add(msMatch.productId);
@@ -325,6 +344,10 @@ async function runComparePipeline({ apiKey, query, limit, includeDlc }) {
       game.assets?.banner300 ||
       game.assets?.boxart ||
       game.assets?.banner145 ||
+      info?.assets?.banner400 ||
+      info?.assets?.banner300 ||
+      info?.assets?.boxart ||
+      info?.assets?.banner145 ||
       msMatch?.image ||
       null;
 
@@ -332,37 +355,35 @@ async function runComparePipeline({ apiKey, query, limit, includeDlc }) {
       id: game.id,
       slug: game.slug || '',
       title: game.title || 'Sin título',
-      type: game.type || 'game',
+      type: info?.type || game.type || 'game',
       image,
+      steamReview: info?.steamReview || null,
+      steamAppId: info?.appid || null,
       historyLow: normalizeHistoryLow(priceData?.historyLow, itadUsdToArsRate),
       xboxBundles: relatedBundles,
       stores
     };
   });
 
-  // If user pasted an explicit Xbox BigID that didn't match an ITAD card (or ITAD returned none),
-  // attach it or prepend it as its own card so it ALWAYS shows up.
+  // If user pasted an explicit Xbox BigID that didn't match any ITAD card via strict matching,
+  // prepend it as its own standalone Xbox card (never force-attach onto an unrelated Steam card).
   if (explicitMsProduct && !usedMsIds.has(explicitMsProduct.productId)) {
-    const firstMatch = games.find((g) => !g.stores.xbox);
-    if (firstMatch && games.length === 1) {
-      firstMatch.stores.xbox = toXboxDealObject(explicitMsProduct);
-      usedMsIds.add(explicitMsProduct.productId);
-    } else {
-      games.unshift({
-        id: `ms-${explicitMsProduct.productId}`,
-        slug: explicitMsProduct.productId.toLowerCase(),
-        title: explicitMsProduct.title,
-        type: explicitMsProduct.isAddon ? 'dlc' : 'game',
-        image: explicitMsProduct.image,
-        historyLow: null,
-        stores: {
-          steam: null,
-          epic: null,
-          xbox: toXboxDealObject(explicitMsProduct)
-        }
-      });
-      usedMsIds.add(explicitMsProduct.productId);
-    }
+    games.unshift({
+      id: `ms-${explicitMsProduct.productId}`,
+      slug: explicitMsProduct.productId.toLowerCase(),
+      title: explicitMsProduct.title,
+      type: explicitMsProduct.isAddon ? 'dlc' : 'game',
+      image: explicitMsProduct.image,
+      steamReview: null,
+      steamAppId: null,
+      historyLow: null,
+      stores: {
+        steam: null,
+        epic: null,
+        xbox: toXboxDealObject(explicitMsProduct)
+      }
+    });
+    usedMsIds.add(explicitMsProduct.productId);
   }
 
   // If ITAD returned nothing at all, surface up to 4 direct Microsoft Store AR PC results
@@ -435,32 +456,6 @@ async function runComparePipeline({ apiKey, query, limit, includeDlc }) {
       Boolean(g.stores.steam?.price || g.stores.epic?.price || g.stores.xbox?.price) ||
       (g.xboxBundles?.length || 0) > 0
   );
-
-  // Attach Steam reviews + AppID from ITAD game info (cached 12h per game)
-  const itadPricedIds = pricedGames
-    .map((g) => g.id)
-    .filter((id) => id && !String(id).startsWith('ms-'));
-  if (itadPricedIds.length > 0) {
-    const infoMap = await fetchGamesInfoBatch(apiKey, itadPricedIds, 6);
-    for (const g of pricedGames) {
-      const info = infoMap.get(g.id);
-      if (info) {
-        g.steamReview = info.steamReview || null;
-        g.steamAppId = info.appid || null;
-        if (!g.image && info.assets) {
-          g.image =
-            info.assets.banner400 ||
-            info.assets.banner300 ||
-            info.assets.boxart ||
-            info.assets.banner145 ||
-            null;
-        }
-      } else {
-        g.steamReview = null;
-        g.steamAppId = null;
-      }
-    }
-  }
 
   return {
     query,

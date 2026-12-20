@@ -5,6 +5,7 @@ import {
   cleanTitleForCrossSearch,
   isSoundtrackTitle,
   parseDisplayCatalogProduct,
+  areStoreOrgsCompatible,
   matchXboxProductToGame,
   findRelatedXboxBundles
 } from '../src/microsoftStore.mjs';
@@ -398,4 +399,45 @@ test('isSoundtrackTitle filters soundtracks/OSTs without false positives on Fros
   assert.equal(isSoundtrackTitle('Frostpunk'), false);
   assert.equal(isSoundtrackTitle('Ghostrunner 2'), false);
   assert.equal(isSoundtrackTitle('Lost Planet'), false);
+});
+
+test('areStoreOrgsCompatible matches studio variants and rejects unrelated studios', () => {
+  assert.equal(areStoreOrgsCompatible(['Kairosoft'], ['Kairosoft Co.,Ltd']), true);
+  assert.equal(areStoreOrgsCompatible(['Team17 Digital Ltd'], ['Team 17']), true);
+  assert.equal(areStoreOrgsCompatible(['11 bit studios'], ['11 Bit Studios SA']), true);
+  assert.equal(areStoreOrgsCompatible(['SEGA Europe Ltd'], ['SEGA']), true);
+  assert.equal(areStoreOrgsCompatible(['Witch Beam', 'Balor Games'], ['Witch Beam', 'Humble Games']), true);
+  assert.equal(areStoreOrgsCompatible(['Earth Games'], ['BRUNOARTS Entertainment']), false);
+  assert.equal(areStoreOrgsCompatible(['SoteroApps'], ["Fool's Theory", 'River End Games']), false);
+  // Missing metadata on either side should not false-reject
+  assert.equal(areStoreOrgsCompatible([null, ''], ['Studio MDHR']), true);
+  assert.equal(areStoreOrgsCompatible(['Studio MDHR'], []), true);
+});
+
+test('matchXboxProductToGame rejects homonymous games when expectedOrgs is incompatible', () => {
+  const catalog = [
+    {
+      productId: '9MW3PSWZMPK1',
+      title: 'Tactical Force',
+      developerName: 'Earth Games',
+      publisherName: 'Earth Games',
+      isAddon: false,
+      price: { amount: 500, currency: 'ARS' }
+    }
+  ];
+
+  assert.equal(
+    matchXboxProductToGame('Tactical Force', catalog, {
+      paidElsewhere: true,
+      expectedOrgs: ['BRUNOARTS Entertainment']
+    }),
+    null
+  );
+  assert.equal(
+    matchXboxProductToGame('Tactical Force', catalog, {
+      paidElsewhere: true,
+      expectedOrgs: ['Earth Games']
+    })?.productId,
+    '9MW3PSWZMPK1'
+  );
 });

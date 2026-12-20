@@ -364,6 +364,8 @@ export function parseDisplayCatalogProduct(
   return {
     productId,
     title,
+    publisherName: (loc.PublisherName || '').trim() || null,
+    developerName: (loc.DeveloperName || '').trim() || null,
     isAddon,
     isCosmeticOrAddon,
     isBundle,
@@ -550,14 +552,79 @@ export async function verifyXboxStoreUrl(url) {
   return Boolean(value);
 }
 
+const ORG_GENERIC_WORDS_REGEX =
+  /\b(inc|llc|ltd|limited|corp|corporation|co|gmbh|sa|srl|ab|plc|bv|nv|pty|sas|aps|oy|kft|sro|studios?|games?|entertainment|interactive|digital|publishing|software|media|productions?|america|europe|japan|usa|global|holdings?|group)\b/g;
+
+function normalizeOrgEntries(orgs) {
+  const entries = [];
+  for (const raw of orgs || []) {
+    if (typeof raw !== 'string') continue;
+    const trimmed = raw.trim();
+    if (!trimmed) continue;
+    let norm = stripAccents(trimmed)
+      .toLowerCase()
+      .replace(/&/g, ' ')
+      .replace(ORG_GENERIC_WORDS_REGEX, ' ')
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!norm) {
+      norm = stripAccents(trimmed)
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+    if (!norm) continue;
+    const collapsed = norm.replace(/\s+/g, '');
+    const tokens = norm.split(' ').filter((t) => t.length >= 3);
+    entries.push({ norm, collapsed, tokens });
+  }
+  return entries;
+}
+
+/**
+ * Verifies whether developer/publisher metadata between Microsoft Store and ITAD/Steam
+ * are compatible (returns true if either side lacks metadata, or if any normalized org overlaps).
+ */
+export function areStoreOrgsCompatible(msOrgs, targetOrgs) {
+  const msEntries = normalizeOrgEntries(msOrgs);
+  const targetEntries = normalizeOrgEntries(targetOrgs);
+  if (msEntries.length === 0 || targetEntries.length === 0) {
+    return true;
+  }
+
+  const msTokenSet = new Set();
+  for (const e of msEntries) {
+    for (const t of e.tokens) msTokenSet.add(t);
+  }
+
+  for (const t of targetEntries) {
+    for (const m of msEntries) {
+      if (t.norm === m.norm) return true;
+      if (t.collapsed.length >= 2 && t.collapsed === m.collapsed) return true;
+      const minColLen = Math.min(t.collapsed.length, m.collapsed.length);
+      if (minColLen >= 4 && (t.collapsed.includes(m.collapsed) || m.collapsed.includes(t.collapsed))) {
+        return true;
+      }
+    }
+    for (const tok of t.tokens) {
+      if (msTokenSet.has(tok)) return true;
+    }
+  }
+
+  return false;
+}
+
 /**
  * Matches a game title (typically from ITAD) against Microsoft Store AR PC candidates
- * using strict exact normalized matching and guards against free UWP clones, sequels, and DLCs.
+ * using strict exact normalized matching and guards against free UWP clones, sequels, DLCs,
+ * and homonymous games from unrelated studios.
  */
 export function matchXboxProductToGame(
   gameTitle,
   msProducts,
-  { includeDlc = false, paidElsewhere = false } = {}
+  { includeDlc = false, paidElsewhere = false, expectedOrgs = null } = {}
 ) {
   if (!gameTitle || !Array.isArray(msProducts) || msProducts.length === 0) {
     return null;
@@ -582,6 +649,14 @@ export function matchXboxProductToGame(
       prod.price.amount === 0 &&
       !prod.inGamePass &&
       !prod.isPlayAnywhere
+    ) {
+      continue;
+    }
+
+    if (
+      Array.isArray(expectedOrgs) &&
+      expectedOrgs.length > 0 &&
+      !areStoreOrgsCompatible([prod.developerName, prod.publisherName], expectedOrgs)
     ) {
       continue;
     }
